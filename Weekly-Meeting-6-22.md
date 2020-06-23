@@ -68,7 +68,7 @@ Specifications documented wanted by Wednesday (7/1)
 * Send invite to Faust for slack channel
 * CSV input data draft
 
-# Team Meeting 4/22
+# Team Meeting 6/22
 In Attendance: Bliss Brass, Kai Brooks, Zoë DeFreitas, Jaeyoon Lee, David Yakovlev
 
 ## Notes
