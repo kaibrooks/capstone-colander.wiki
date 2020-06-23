@@ -12,7 +12,7 @@ Zoë will be the note taker.
     - Students per team can be 3- 7
     - Needs flexibility of 3 or 5 person project to avoid leftovers
 * No priorities for parameters except the capstone flag
-* Software should produce a random but reproducible solution
+* The software may choose randomly among alternatives that produce an equally good solution but if so, it must be reproducible.
 *  Given: max number of projects, max number of students, max/min #of students per project
 * Trade offs and weights (how to get the goodness factor)
     - We define the hard and fast rules that will be used to determine the goodness factor and the weights of parameters in the specification document
@@ -20,13 +20,21 @@ Zoë will be the note taker.
 * User Input:
     - 3 CSVs (can be a gui if platform portable)
         - Data set of students (The student CSV file should contain assignment that is treated as fixed
-        - Project list
         - Parameters and weights
+          - Parameters: the value of things like minimum number of students
+          - Weights: the scheme that allows some constraints/rules/objectives to be more important than others and is adjustable by user
+        - Optional project list containing a number to indicate the project and a corresponding pair of integers that indicate the minimum and maximum number of students in the project
+
 
     -The team can formalize the CSV but needs Mark Approval
 * Time constraint less than 30 minutes ideally but no more than 60 minutes to run program
-* Parameters: how many people per team etc
-    -Weight of each parameter must be adjustable by user
+
+## Definitions:
+* **Parameters:** the value of the minimum number of people per team etc
+* **Weight:** the scheme that allows some constraints/rules/objectives to be more important than others
+* **Constraints:** objectives of the program e.g. A project should have between MINSTUDENTS and MAXSTUDENTS assigned
+* **Assignment:** the association of a student to a project (in lay terms they will be a member of the team assigned to that project)
+* **Solution:** a set of all assignments made
 
 ## Deliverables:
 ### Client:
@@ -37,7 +45,7 @@ Zoë will be the note taker.
 ### Professor
 * wiki w/ everything the team is producing: notes, technical info, repo, documentation, test plan, test cases,  code, etc.
 * Requirement document
-S* pecification document that works as a type of user manual
+* Specification document that works as a type of user manual
 
 * The only illegal solution is one where someone isn't assigned a project but all the parameters have a weight
     - Be careful selecting weight
