@@ -1,15 +1,15 @@
-# Meeting Minutes
+## Meeting Minutes
 * [22 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Weekly-Meeting-6-22)
 * [25 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Team-Meeting-6-25)
 
-# Project Documents
+## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Product Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
 
-# Technical Information
+## Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
 
-# Project Members
+## Project Members
 * [Bliss Brass](https://github.com/Cosmic7373)
 * [Kai Brooks](https://github.com/kaibrooks)
 * [Zoë DeFreitas](https://github.com/ZoeCDeF)
