@@ -5,7 +5,7 @@
 ## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Product Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
-* [Simulated Annealing Overview] (https://github.com/kaibrooks/capstone-colander/wiki/Simulated-Annealing-%E2%80%93-Overview)
+* [Simulated Annealing Overview](https://github.com/kaibrooks/capstone-colander/wiki/Simulated-Annealing-%E2%80%93-Overview)
 
 ## Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
