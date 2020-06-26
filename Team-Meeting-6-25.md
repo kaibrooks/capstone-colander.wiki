@@ -14,8 +14,9 @@ In Attendance: Bliss Brass, Kai Brooks, Zoë DeFreitas, Jaeyoon Lee David Yakovl
 * Maybe introduce data set that contains a possible "bad" solution to test the algorithm
 
 ### Requirements document 
-* *Requirements doc was reviewed and edited*
-* Weight Vector: the score that the algorithm reader for making a decision. e. g. a student getting their 1st choice gives a score of 5 to the solution
+* *The majority of the meeting was devoted to reviewing and editing the Requirements document*
+#### Definitions established during the Requirements Doc Review
+* Weight Vector: the score that the solution receives for making a decision. e. g. a student getting their 1st choice gives a score of 5 to the solution
 
 * Target number of student per project is the value of the range of total students per project e. g. 3-7 students
 * Disallowances: an indicator that a student cannot work with another student (e.g. Suzy can't work w/ Timmy)
