@@ -1,3 +1,4 @@
-Latest Gantt chart
-(Open image in a new window)
-![](https://i.imgur.com/I2fHf17.jpg)
+# Latest Gantt chart
+
+[[https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/gantt.png|alt=Gantt Chart]]
+
