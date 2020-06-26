@@ -5,7 +5,6 @@
 # Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Product Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
-* [Product Specifications]
 
 # Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
