@@ -1,0 +1,25 @@
+# Team Meeting 6/25
+In Attendance: Bliss Brass, Kai Brooks, Zoë DeFreitas, Jaeyoon Lee David Yakovlev
+
+* Jae has gantt chart uploaded to the google drive and the wiki
+  - *Ask Mark about how he would like the Gantt chart presented*
+* Jae and Bliss got example code running and python environment set up
+
+### Genetic Algorithm
+* GA works the same universally just requires the user to represent the solution as a binary string
+* Weights could be handled by comparing sections of the binary chromosome to an "ideal" binary string and if it matches you get a good score
+* It was brought up whether timing would be an issue however it is not expected to be a problem
+* Kai has previous GA written so he could re-purpose the code
+* Genetic Algorithm is the preferred type of algorithm over simulated annealing
+* Maybe introduce data set that contains a possible "bad" solution to test the algorithm
+
+### Requirements document 
+* *Requirements doc was reviewed and edited*
+* Weight Vector: the score that the algorithm reader for making a decision. e. g. a student getting their 1st choice gives a score of 5 to the solution
+
+* Target number of student per project is the value of the range of total students per project e. g. 3-7 students
+* Disallowances: an indicator that a student cannot work with another student (e.g. Suzy can't work w/ Timmy)
+
+## Action Items
+* Everyone start Specification Document to review in meeting on Sunday 6/28 at 1pm
+
