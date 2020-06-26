@@ -1,7 +1,4 @@
-### Capstone Colander Requirements
-
-***
-
+# Capstone Colander Requirements
 ### Shall:
 * Assign all students to capstone projects
 * Accept .csv file(s) as input with at least the following delimiters:
