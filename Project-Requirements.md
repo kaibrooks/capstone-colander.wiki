@@ -21,7 +21,7 @@ Example: Minimum and maximum students per team.
 
 * _Weight_
 
-    A user-adjustable reward for the algorithm accomplishing a given constraint. The program will run with a default set of weights (set by the developers through testing) if the user does not specify them. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
+    A user-adjustable reward for the algorithm accomplishing a given constraint. The program will NOT run without a provided set of weights if the user does not specify them. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
     * Example: If the algorithm assigns a student to their first choice, it receives a reward of 50 points.
     * Example: If the algorithm assigns too many students to a group, it receives a penalty of 300 points.
 
@@ -96,8 +96,8 @@ This file contains various user-customizable settings, as well as the rewards gr
 * Warn if only an invalid solution exists
     * The software shall alert the user if the inputs and/or settings do not allow it to output a solution which assigns all students to a group.
 * Output some measurable metric or “score” for the assignment
-* Possess a “default” set of weights that are used when not provided by the user
-    * The program shall assign rewards based on systems developed during development, in the absence of specific user input.
+* The program shall assign rewards based on parameters in the parameter.csv file,
+parameter.csv comes with default rewards established through testing. The program shall respect user modification to these values.
 * Have the following user-adjustable parameters:
     * The above weight vectors
     * “Time cutoff” for the algorithm to produce a solution
