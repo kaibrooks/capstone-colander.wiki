@@ -1,6 +1,7 @@
 ## Meeting Minutes
 * [22 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Weekly-Meeting-6-22)
 * [25 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Team-Meeting-6-25)
+* [28 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/28-June-2020)
 
 ## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
