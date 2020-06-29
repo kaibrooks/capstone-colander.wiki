@@ -1,6 +1,8 @@
 ### Constraint
 A desired output for the program. The program will attempt to satisfy as many of the constraints as possible.
-_Example:  Assign a student their first project preference_
+
+_Example: Assign a student their first project preference_
+
 _Example of a binary constraint: Did a student get their first choice?_
 
 ### Parameter
