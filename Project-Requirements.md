@@ -56,31 +56,33 @@ _Shall:_
 
 - Assign all students to capstone projects
 
+    The program shall assign all students to projects. It shall do so in the way that generates the highest score. We shall penalize the solution for violating constraints.
+
   - A "valid solution" must satisfy this requirement.
   - The algorithm shall violate any other constraints if necessary to create a valid solution.
 
-    The program shall assign all students to projects. It shall do so in the way that generates the highest score. We shall penalize the solution for violating constraints.
+
 
 - Accept a required Student .csv file
 
     This file contains a list of students and their associated information, such as ID and GPA. The program requires a header for each column, listed in bold next to each entry.
 
   - Each line would contain the following for each student:
-    - A unique student identifier. Header: **student\_id**
-    - Their GPA. Header: **student\_gpa**
-    - An English as a second language (ESL) speaker flag. Header: **student\_esl**
-    - Their project preferences, 1 through n. Header: **student\_choice\_1** , **student\_choice\_2** , … **student\_choice\_n**
-    - A flag prioritizing this student&#39;s first project choice. Header: **student\_priority**
-    - Any disallowances for that student. Multiple student entries permitted. Header: **student\_avoid\_1** , **student\_avoid\_2** , … **student\_avoid\_n**
+    - A unique student identifier. Header label: **student\_id**
+    - Their GPA. Header label: **student\_gpa**
+    - An English as a second language (ESL) speaker flag. Header label: **student\_esl**
+    - Their project preferences, 1 through n. Header label: **student\_choice\_1** , **student\_choice\_2** , … **student\_choice\_n**
+    - A flag prioritizing this student&#39;s first project choice. Header label: **student\_priority**
+    - Any disallowances for that student. Multiple student entries permitted. Header label: **student\_avoid\_1** , **student\_avoid\_2** , … **student\_avoid\_n**
 
 - Accept a required Project .csv file
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
   - Each line would contain the following for each student
-    - Project Identifier. Header: **project\_id**
-    - Minimum number of students for each project. Header: **min\_students**
-    - Maximum number of students for each project. Header: **max\_students**
+    - Project Identifier. Header label: **project\_id**
+    - Minimum number of students for each project. Header label: **min\_students**
+    - Maximum number of students for each project. Header label: **max\_students**
 
 - Accept a required User Settings .csv file containing the following information
 
@@ -88,31 +90,31 @@ _Shall:_
 
   - Points awarded for assigning a number of students within the project range.
 
-    Header: **weight\_team\_size**
+    Header label: **weight\_team\_size**
 
   - Points awarded for giving each student their first choice.
 
-    Header: **weight\_first\_choice**
+    Header label: **weight\_first\_choice**
 
   - Points awarded for having more than n students with a low GPA per project.
 
-    Header: **weight\_max\_GPA\_threshold**
+    Header label: **weight\_max\_GPA\_threshold**
 
   - Points awarded for having more than n ESL students per project
 
-    Header: **weight\_max\_esl**
+    Header label: **weight\_max\_esl**
 
   - Run-time of program.
 
-    Header: **max\_runtime**
+    Header label: **max\_runtime**
 
   - Global minimum project GPA threshold
 
-    Header: **global\_project\_GPA\_threshold**
+    Header label: **global\_project\_GPA\_threshold**
 
   - Maximum number of ESL students per project.
 
-    Header: **max\_esl**
+    Header label: **max\_esl**
 
 - Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
 - Produce an output (.csv file) spreadsheet with the group assignment.
