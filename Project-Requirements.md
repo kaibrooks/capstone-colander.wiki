@@ -156,6 +156,7 @@ _Should:_
 
 - Develop the program in either C or Python.
 - Break early if there is no improvement in score after some known time
+
 _May:_
 
 - Have GUI for user interaction
