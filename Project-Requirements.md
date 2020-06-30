@@ -6,7 +6,7 @@ Every year, the Electrical and Computer Engineering capstone program coordinator
 
 However, this method is slow, labor-intensive, and lacks a measurable scoring mechanism to determine the solution&#39;s quality. Furthermore, this system does not inherently possess a rigorous, repeatable decision-making methodology.
 
-We propose a solution that automates this task by developing a program to assign students to capstone projects algorithmically. The user supplies a CSV file with the students, their group selections, constraints, and other relevant information. The program outputs a file with each student&#39;s group assignment, as well as a score representing the quality of the overall solution.
+We propose a solution that automates this task by developing a program to assign students to capstone projects algorithmically. The user supplies a CSV (.csv) file with the students, their group selections, constraints, and other relevant information. The program outputs a file with each student&#39;s group assignment, as well as a score representing the quality of the overall solution.
 
 ### <ins> Definitions: </ins>
 * _Constraint_
@@ -32,7 +32,7 @@ We propose a solution that automates this task by developing a program to assign
   - A &quot;valid solution&quot; is one where each student has an assignment, irrespective of any other constraint.
 - _Assignment_
 
-    The placement of a student into a project group, as determined by the program
+    The placement of a student into a project group, as determined by the program.
 - _Score_
 
     A value assigned to a solution, as the sum of the rewards granted by meeting its constraints, minus the sum of the penalties granted by failing to meet constraints. A higher score corresponds to a &quot;better&quot; solution (ie, a solution which satisfies more constraints or constraints with more weight). Unless expressed otherwise, &quot;score&quot; refers to the highest score given to the generated solution. In the event multiple algorithms develop solutions, we shall list the score for each algorithm, in a directly-comparable manner. References to the &quot;quality&quot; or &quot;goodness&quot; of a solution refer to this score. References to a &quot;reward&quot; or &quot;penalty&quot; increase or decrease this score.
@@ -114,16 +114,16 @@ _Shall:_
 
     Header: **max\_esl**
 
-- Accept CSV files that contain information other than that mentioned above, though the program shall only consider the above data when producing a solution (e.g., a column with a student&#39;s favorite color may be listed, but the algorithm ignores this data).
-- Produce an output (.csv file) spreadsheet with the group assignment
-  - The software shall output a .csv file identical to the input, only with the additions of the group assignments for each student and the solution score.
-  - The software shall provide the score of such assignment.
+- Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
+- Produce an output (.csv file) spreadsheet with the group assignment.
+  - The software shall output a .csv file identical to the input, only with the additions of the group assignments for each student.
+  - The software shall provide the score of such assignment to the user.
 - Run with a maximum time of 1 hour
-  - The algorithm shall complete its computations within one hour, measured after the last user interaction after execution of the main file.
+  - The algorithm shall complete its computations within one hour, measured after the last user interaction after execution of the main program.
 - Warn if only an invalid solution exists
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
 - Warn if input data is missing on insufficient
-  - The software shall alert the user if the data in the input .csv files is missing or erroneous.
+  - The software shall alert the user if data in the input .csv files is missing or possesses the wrong data type.
 - Output some measurable metric or &quot;score&quot; for the assignment
 - The program shall assign rewards based on parameters in the options.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
 
@@ -205,7 +205,7 @@ _May:_
   - Description: Student&#39;s first choice of project
   - Related parameters:
     - Flag to indicate this student should receive their first choice
-  - Field name: Priority
+  - Field name:
 - **Disallowances**
   - Description: Other students that one would not work with
   - List of unique identifiers for each student a student can not be paired with
