@@ -12,7 +12,7 @@ We propose a solution that automates this task by developing a program to assign
 * _Constraint_
 
     A goal or restriction that the program will attempt to satisfy when generating a solution.
-  - Example: Assign a student their first project preference
+  - Example: Assign a student their first project preference.
   - Example of a binary constraint: Did a student get their first choice?
 
 - _Parameter_
@@ -56,14 +56,14 @@ Deliverables shall be rendered within ten (10) weeks of approval of this documen
 
 _Shall:_
 
-- Assign all students to capstone projects
+- Assign all students to capstone projects.
 
     The program shall assign all students to projects. It shall do so in the way that generates the highest score. We shall penalize the solution for violating constraints.
 
   - A "valid solution" must satisfy this requirement.
   - The algorithm shall violate any other constraints if necessary to create a valid solution.
 
-- Accept a required Student .csv file
+- Accept a required Student .csv file.
 
     This file contains a list of students and their associated information, such as ID and GPA. The program requires a header for each column, listed in bold next to each entry.
 
@@ -75,7 +75,7 @@ _Shall:_
     - A flag prioritizing this student&#39;s first project choice. Header label: **student\_priority**
     - Any disallowances for that student. Multiple student entries permitted. Header label: **student\_avoid\_1** , **student\_avoid\_2** , … **student\_avoid\_n**
 
-- Accept a required Project .csv file
+- Accept a required Project .csv file.
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
@@ -108,7 +108,7 @@ _Shall:_
 
     Header label: **max\_runtime**
 
-  - Global minimum project GPA threshold
+  - Global minimum project GPA threshold.
 
     Header label: **global\_project\_GPA\_threshold**
 
@@ -116,7 +116,7 @@ _Shall:_
 
     Header label: **max\_esl**
 
-  - Acceptable range of size of students in an assigned group
+  - Acceptable range of size of students in an assigned group.
     Header label: **min\_size **max\_size**
     Note: This setting may be overwritten on a per-project basis through the projects .csv file (min\_students, max\_students)
 
@@ -127,13 +127,13 @@ _Shall:_
 - Produce an output (.csv file) spreadsheet with the group assignment.
   - The software shall output a .csv file identical to the input, only with the additions of the group assignments for each student.
   - The software shall provide the score of such assignment to the user.
-- Run with a maximum time of 1 hour
+- Run with a maximum time of 1 hour.
   - The algorithm shall complete its computations within one hour, measured after the last user interaction after execution of the main program.
-- Warn if only an invalid solution exists
+- Warn if only an invalid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
-- Warn if input data is missing on insufficient
+- Warn if input data is missing on insufficient.
   - The software shall alert the user if data in the input .csv files is missing or possesses the wrong data type.
-- Output some measurable metric or &quot;score&quot; for the assignment
+- Output some measurable metric or &quot;score&quot; for the assignment.
 - The program shall assign rewards based on parameters in the settings.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
 
 - Have the following user-adjustable parameters:
@@ -142,7 +142,7 @@ _Shall:_
   - Desired number of students assigned to a project (target)
   - The number of students assigned to a project with a user-defined GPA range
 
-- The maximum number of English as a second language (ESL) students per project
+- The maximum number of English as a second language (ESL) students per project.
 
 - Have the following user-adjustable weights:
   - Student project preference
@@ -155,9 +155,9 @@ _Shall:_
 _Should:_
 
 - Develop the program in either C or Python.
-- Break early if there is no improvement in score after some known time
+- Break early if there is no improvement in score after some known time.
 
 _May:_
 
-- Have GUI for user interaction
-- Implement multiple algorithms
+- Have GUI for user interaction.
+- Implement multiple algorithms.
