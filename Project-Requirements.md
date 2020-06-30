@@ -50,6 +50,8 @@ Successful completion of this project will deliver the following deliverables:
 - Test cases to verify the deliverables
 - Checker: a separate program to validate the solution (could be repeated code from the scorer function)
 
+Deliverables shall be rendered within ten (10) weeks of approval of this document.
+
 ### <ins> Requirements List </ins>
 
 _Shall:_
@@ -61,14 +63,12 @@ _Shall:_
   - A "valid solution" must satisfy this requirement.
   - The algorithm shall violate any other constraints if necessary to create a valid solution.
 
-
-
 - Accept a required Student .csv file
 
     This file contains a list of students and their associated information, such as ID and GPA. The program requires a header for each column, listed in bold next to each entry.
 
   - Each line would contain the following for each student:
-    - A unique student identifier. Header label: **student\_id**
+    - A unique student identification number. Header label: **student\_id**
     - Their GPA. Header label: **student\_gpa**
     - An English as a second language (ESL) speaker flag. Header label: **student\_esl**
     - Their project preferences, 1 through n. Header label: **student\_choice\_1** , **student\_choice\_2** , … **student\_choice\_n**
@@ -98,7 +98,7 @@ _Shall:_
 
   - Points awarded for having more than n students with a low GPA per project.
 
-    Header label: **weight\_max\_GPA\_threshold**
+    Header label: **weight\_max\_gpa\_threshold**
 
   - Points awarded for having more than n ESL students per project
 
@@ -115,6 +115,13 @@ _Shall:_
   - Maximum number of ESL students per project.
 
     Header label: **max\_esl**
+
+  - Acceptable range of size of students in an assigned group
+    Header label: **min\_size **max\_size**
+    Note: This setting may be overwritten on a per-project basis through the projects .csv file (min\_students, max\_students)
+
+
+
 
 - Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
 - Produce an output (.csv file) spreadsheet with the group assignment.
@@ -153,35 +160,3 @@ _May:_
 
 - Have GUI for user interaction
 - Implement multiple algorithms
-
-### <ins> Constraints </ins>
-- **Student Identification**
-  - Description: Unique student identification number
-  - Related parameters: None
-  - Field name:
-- **Range of accepted students**
-  - Description: Acceptable range of size of students in an assigned group
-  - Related Parameters:
-    - Min. number of students
-    - Max. number of students
-  - Field name: 
-- **No more than n number of students with the low GPA**
-  - Description: n number of students who does not pass the low GPA threshold
-  - Related parameters:
-    - GPA threshold
-    - Max number of students allowed in below threshold
-  - Field name: 
-- **First Choice Priority Flag**
-  - Description: Student&#39;s first choice of project
-  - Related parameters:
-    - Flag to indicate this student should receive their first choice
-  - Field name:
-- **Disallowances**
-  - Description: Other students that one would not work with
-  - List of unique identifiers for each student a student can not be paired with
-  - Field name:
-- **Project preferences**
-  - Description: Student&#39;s preferred choices of projects
-  - Related parameters:
-    - 1 to n list of projects
-  - Field name:
