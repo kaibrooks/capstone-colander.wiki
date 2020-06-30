@@ -127,7 +127,7 @@ _Shall:_
 - Warn if input data is missing on insufficient
   - The software shall alert the user if data in the input .csv files is missing or possesses the wrong data type.
 - Output some measurable metric or &quot;score&quot; for the assignment
-- The program shall assign rewards based on parameters in the options.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
+- The program shall assign rewards based on parameters in the settings.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
 
 - Have the following user-adjustable parameters:
   - The above weight vectors (Points awarded for…)
