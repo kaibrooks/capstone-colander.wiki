@@ -35,10 +35,10 @@ We propose a solution that automates this task by developing a program to assign
     The placement of a student into a project group, as determined by the program
 - _Score_
 
-    A value assigned to a solution, as the sum of the rewards granted by meeting its individual constraints, minus the sum of the penalties granted by failing to meet constraints. A higher score corresponds to a &quot;better&quot; solution (ie, a solution which satisfies more constraints or constraints with more weight). Unless expressed otherwise, &quot;score&quot; refers to the highest score given to the generated solution. In the event multiple algorithms develop solutions, we shall list the score for each algorithm, in a directly-comparable manner. References to the &quot;quality&quot; or &quot;goodness&quot; of a solution refers to this score. References to a &quot;reward&quot; or &quot;penalty&quot; increases or decreases this score.
+    A value assigned to a solution, as the sum of the rewards granted by meeting its constraints, minus the sum of the penalties granted by failing to meet constraints. A higher score corresponds to a &quot;better&quot; solution (ie, a solution which satisfies more constraints or constraints with more weight). Unless expressed otherwise, &quot;score&quot; refers to the highest score given to the generated solution. In the event multiple algorithms develop solutions, we shall list the score for each algorithm, in a directly-comparable manner. References to the &quot;quality&quot; or &quot;goodness&quot; of a solution refer to this score. References to a &quot;reward&quot; or &quot;penalty&quot; increase or decrease this score.
 - _Option_
 
-    A user-adjustable value which does not alter the score of the program.
+    A user-adjustable value which does not alter an algorithms score.
   - Example: The user changes the name of the output file.
 
 ### <ins> Deliverables </ins>
@@ -56,14 +56,14 @@ _Shall:_
 
 - Assign all students to capstone projects
 
-  - If a solution does not satisfy this requirement, we do not consider it valid.
+  - A "valid solution" must satisfy this requirement.
   - The algorithm shall violate any other constraints if necessary to create a valid solution.
 
-    The program shall assign all students to projects. It shall do so in the best way possible (ie, the way that generates the highest score). The solution shall bepenalized for violating constraints.
+    The program shall assign all students to projects. It shall do so in the way that generates the highest score. We shall penalize the solution for violating constraints.
 
 - Accept a required Student .csv file
 
-    This file contains a list of students, and their associated information. A header for each column is required for the program to properly function, which can be seen in bold next to each entry.
+    This file contains a list of students and their associated information, such as ID and GPA. The program requires a header for each column, listed in bold next to each entry.
 
   - Each line would contain the following for each student:
     - A unique student identifier. Header: **student\_id**
@@ -75,7 +75,7 @@ _Shall:_
 
 - Accept a required Project .csv file
 
-    This file contains a list of projects and their associated information. A header for each column is required for the program to properly function, which can be seen in bold next to each entry.
+    This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
   - Each line would contain the following for each student
     - Project Identifier. Header: **project\_id**
@@ -84,7 +84,7 @@ _Shall:_
 
 - Accept a required User Settings .csv file containing the following information
 
-    This file contains various user-customizable settings, as well as the rewards granted to the algorithm for adhering to different constraints. A header for each column is required for the program to properly function, which can be seen in bold next to each entry.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. The program requires a header for each column, listed in bold next to each entry.
 
   - Points awarded for assigning a number of students within the project range.
 
@@ -114,16 +114,18 @@ _Shall:_
 
     Header: **max\_esl**
 
-- Accept CSV files that contain information other than the aforementioned, though the program shall only consider the aforementioned data when producing a solution (e.g., a column with a student&#39;s favorite color may be listed, but the algorithm ignores this data).
+- Accept CSV files that contain information other than that mentioned above, though the program shall only consider the above data when producing a solution (e.g., a column with a student&#39;s favorite color may be listed, but the algorithm ignores this data).
 - Produce an output (.csv file) spreadsheet with the group assignment
   - The software shall output a .csv file identical to the input, only with the additions of the group assignments for each student and the solution score.
   - The software shall provide the score of such assignment.
 - Run with a maximum time of 1 hour
-  - The software shall complete its run within one hour, measured after the last user interaction after execution of the main file.
+  - The algorithm shall complete its computations within one hour, measured after the last user interaction after execution of the main file.
 - Warn if only an invalid solution exists
-  - The software shall alert the user if the inputs and/or settings do not allow it to output a solution which assigns all students to a group.
+  - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
+- Warn if input data is missing on insufficient
+  - The software shall alert the user if the data in the input .csv files is missing or erroneous.
 - Output some measurable metric or &quot;score&quot; for the assignment
-- The program shall assign rewards based on parameters in the parameter.csv file, parameter.csv comes with default rewards established through testing. The program shall respect user modification to these values.
+- The program shall assign rewards based on parameters in the options.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
 
 - Have the following user-adjustable parameters:
   - The above weight vectors (Points awarded for…)
@@ -135,7 +137,7 @@ _Shall:_
 
 - Have the following user-adjustable weights:
   - Student project preference
-  - GPA mixing (eg, group GPA)
+  - GPA mixing (e.g., group GPA)
   - Number of students per project (score)
   - Maximum number of ESL students for a project
 - The program shall accept user-customized names for the input CSV files.
@@ -145,8 +147,6 @@ _Should:_
 
 - Develop the program in either C or Python.
 - Break early if there is no improvement in score after some known time
-- Increase a students second project choice priority if they do not get their first selection
-
 _May:_
 
 - Have GUI for user interaction
@@ -185,32 +185,33 @@ _May:_
     - student\_assignment
 
 ### <ins> Constraints </ins>
-
 - **Student Identification**
   - Description: Unique student identification number
-  - Related Parameters: None
+  - Related parameters: None
+  - Field name:
 - **Range of accepted students**
   - Description: Acceptable range of size of students in an assigned group
   - Related Parameters:
     - Min. number of students
     - Max. number of students
+  - Field name: 
 - **No more than n number of students with the low GPA**
   - Description: n number of students who does not pass the low GPA threshold
-  - Related Parameters:
+  - Related parameters:
     - GPA threshold
     - Max number of students allowed in below threshold
-  - Field Name:
+  - Field name: 
 - **First Choice Priority Flag**
   - Description: Student&#39;s first choice of project
-  - Related Parameters:
+  - Related parameters:
     - Flag to indicate this student should receive their first choice
-  - Field Name: PrefFirstChoice
+  - Field name: Priority
 - **Disallowances**
   - Description: Other students that one would not work with
   - List of unique identifiers for each student a student can not be paired with
-  - Field Name: Avoid1, Avoid2, AvoidN
+  - Field name:
 - **Project preferences**
   - Description: Student&#39;s preferred choices of projects
-  - Related Parameters:
+  - Related parameters:
     - 1 to n list of projects
-  - Field Name: Choice1, Choice2, ChoiceN
+  - Field name:
