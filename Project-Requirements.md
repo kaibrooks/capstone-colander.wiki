@@ -41,6 +41,14 @@ We propose a solution that automates this task by developing a program to assign
     A user-adjustable value which does not alter an algorithms score.
   - Example: The user changes the name of the output file.
 
+- _Data Type_
+
+    Each CSV file accepts three different sets of data that can be allowed, required, or recognized by the software
+  - Allowed: Set of data untouched by the software (eg. global)
+  - Required: Set of data needed to run the software (eg. parameters, constraints)
+  - Recognized: Set of data used if included, but not required (eg. optional parameters)
+
+
 ### <ins> Deliverables </ins>
 
 Successful completion of this project will deliver the following deliverables:
