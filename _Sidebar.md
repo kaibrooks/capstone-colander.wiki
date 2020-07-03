@@ -3,7 +3,7 @@
 * [25 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Team-Meeting-6-25)
 * [28 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/28-June-2020)
 * [29 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/29-June-2020)
-* [1 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/7-July-2020)
+* [1 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/1-July-2020)
 * [2 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/2-July-2020)
 
 ## Project Documents
