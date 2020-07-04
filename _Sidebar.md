@@ -5,6 +5,7 @@
 * [29 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/29-June-2020)
 * [1 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/7-July-2020)
 * [2 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/2-July-2020)
+* [3 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/3-July-2020)
 
 ## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
