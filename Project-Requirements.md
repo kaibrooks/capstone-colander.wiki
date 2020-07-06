@@ -13,12 +13,11 @@ We propose a solution that automates this task by developing a program to assign
 
     A goal or restriction that the program will attempt to satisfy when generating a solution.
   - Example: Assign a student their first project preference.
-  - Example of a binary constraint: Did a student get their first choice?
 
 - _Parameter_
 
-    A user-adjustable value which dictates the values by which the algorithm considers a constraint met. Binary constraints do not have parameters, as they either pass or fail outright. The program will not run if the user does not supply the necessary parameters.
-  - Example: Minimum and maximum students per team.
+    A user-adjustable value used by a constraint. Binary constraints do not have parameters, as they either pass or fail outright. The program will not run if the user does not supply the necessary parameters.
+  - Example: A project should have between M and N students per team, where M and N are parameters.
 
 - _Weight_
 
@@ -32,7 +31,7 @@ We propose a solution that automates this task by developing a program to assign
   - A &quot;valid solution&quot; is one where each student has an assignment, irrespective of any other constraint.
 - _Assignment_
 
-    The placement of a student into a project group, as determined by the program.
+    The placement of a student into a project group, as determined by the program or by user input.
 - _Score_
 
     A value assigned to a solution, as the sum of the rewards granted by meeting its constraints, minus the sum of the penalties granted by failing to meet constraints. A higher score corresponds to a &quot;better&quot; solution (ie, a solution which satisfies more constraints or constraints with more weight). Unless expressed otherwise, &quot;score&quot; refers to the highest score given to the generated solution. In the event multiple algorithms develop solutions, we shall list the score for each algorithm, in a directly-comparable manner. References to the &quot;quality&quot; or &quot;goodness&quot; of a solution refer to this score. References to a &quot;reward&quot; or &quot;penalty&quot; increase or decrease this score.
@@ -73,7 +72,7 @@ _Shall:_
 
 - Accept a required Student .csv file.
 
-    This file contains a list of students and their associated information, such as ID and GPA. The program requires a header for each column, listed in bold next to each entry.
+    The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. Any field name not exceeding 256 characters is permitted. Uncrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, some are optional. The are described under each CSV input file description below:
 
   - Each line would contain the following for each student:
     - A unique student identification number. Header label: **student\_id**
@@ -87,14 +86,14 @@ _Shall:_
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
-  - Each line would contain the following for each student
+  - Each line would contain the following for each project
     - Project Identifier. Header label: **project\_id**
     - Minimum number of students for each project. Header label: **min\_students**
     - Maximum number of students for each project. Header label: **max\_students**
 
 - Accept a required User Settings .csv file containing the following information
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. The program requires a header for each column, listed in bold next to each entry.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. The program requires a header for each column, listed in bold next to each entry. In this CSV, each parameter exists on a separate row, with a min value, max value, and points to accomplish said constraints as a header.
 
   - Points awarded for assigning a number of students within the project range.
 
@@ -139,10 +138,17 @@ _Shall:_
   - The algorithm shall complete its computations within one hour, measured after the last user interaction after execution of the main program.
 - Warn if only an invalid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
-- Warn if input data is missing on insufficient.
-  - The software shall alert the user if data in the input .csv files is missing or possesses the wrong data type.
+- Warn and/or stop execution if input data is missing or insufficient.
+  - The software shall alert the user if data in the input .csv files is missing or possesses the wrong data type. For severe data errors or critical missing data, such that the program would not produce a reliable or useful result, the program shall also terminate.
+    - Example: The program shall warn the user if the input is missing a max runtime. 
+    - Example: The program shall warn and terminate if the input is missing a Student ID.
 - Output some measurable metric or &quot;score&quot; for the assignment.
 - The program shall assign rewards based on parameters in the settings.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
+- The field name where the program or user lists the student assignment is **assignment**
+
+- Operate in two modes: 'Assignment' mode and 'Scoring mode'
+  - In 'Assignment' mode, the program shall assign students to projects, as described previously.
+  - In 'Scoring' mode, the program shall score an assignment provided by the user, using the same mechanisms that the program uses to score its own solutions.
 
 - Have the following user-adjustable parameters:
   - The above weight vectors (Points awarded for…)
