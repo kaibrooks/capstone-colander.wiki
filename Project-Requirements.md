@@ -23,8 +23,8 @@ We propose a solution that automates this task by developing a program to assign
 
     A user-adjustable reward for the algorithm accomplishing a given constraint. The program will not run without a provided set of weights if the user does not specify them. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
 
-  - Example: If the algorithm assigns a student to their first choice, it receives a reward of 50 points.
-  - Example: If the algorithm assigns too many students to a group, it receives a penalty of 300 points.
+  - Example: If the algorithm assigns a student to their first choice, it receives a reward of X points.
+  - Example: If the algorithm assigns too many students to a group, it receives a penalty of Y points.
 - _Solution_
 
     An output of the program: an assignment of students into groups. The algorithm runs through many solutions, scores them, and presents the highest-scoring solution to the user.
@@ -46,7 +46,6 @@ We propose a solution that automates this task by developing a program to assign
   - Allowed: Set of data untouched by the software (eg. global)
   - Required: Set of data needed to run the software (eg. parameters, constraints)
   - Recognized: Set of data used if included, but not required (eg. optional parameters)
-  - 
 
 ### <ins> Deliverables </ins>
 
@@ -57,7 +56,7 @@ Successful completion of this project will deliver the following deliverables:
 - Test cases to verify the deliverables
 - Checker: a separate program to validate the solution (could be repeated code from the scorer function)
 
-Deliverables shall be rendered within ten (10) weeks of approval of this document.
+Deliverables shall be rendered within ten (ten) weeks of approval of this document.
 
 ### <ins> Requirements List </ins>
 
@@ -72,7 +71,7 @@ _Shall:_
 
 - Accept a required Student .csv file.
 
-    The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. Any field name not exceeding 256 characters is permitted. Uncrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, some are optional. The are described under each CSV input file description below:
+    The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Uncrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
   - Each line would contain the following for each student:
     - A unique student identification number. Header label: **studentID**
@@ -84,7 +83,10 @@ _Shall:_
     - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
       - To prioritize this student, the user shall list a '1' in this column.
       - A zero or empty field denotes this student does not receive preferential placement
-    - Any disallowances for that student. Multiple student entries permitted. Header label: **studentAvoid1** , **studentAvoid2** , … **studentAvoidN**
+    - Any disallowed group members for that student. Multiple student entries permitted. Header label: **studentAvoid1** , **studentAvoid2** , … **studentAvoidN**
+      - The user shall list that other student's unique identification number here
+
+
 
 - Accept a required Project .csv file.
 
@@ -107,21 +109,15 @@ _Shall:_
 
   - Points awarded for having more than n ESL students per project. Header label: **weightMaxESL**
 
-  - Run-time of program.
+  - Run-time of program. Header label: **maxRuntime**
 
-    Header label: **maxRuntime**
+  - Global minimum project GPA threshold. Header label: **globalProjectGPAThreshold**
 
-  - Global minimum project GPA threshold.
-
-    Header label: **globalProjectGPAThreshold**
-
-  - Maximum number of ESL students per project.
-
-    Header label: **maxESL**
+  - Maximum number of ESL students per project. Header label: **maxESL**
 
   - Acceptable range of size of students in an assigned group.
-    Header label: **minSize **maxSize**
-    Note: This setting may be overwritten on a per-project basis through the projects .csv file (minStudents, maxStudents)
+    Header label: **minSize** **maxSize**
+      - The user may overwrite on a per-project basis through the projects .csv file (minStudents, maxStudents)
 
 
 
@@ -135,29 +131,29 @@ _Shall:_
 - Warn if only an invalid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
 - Warn and/or stop execution if input data is missing or insufficient.
-  - The software shall alert the user if data in the input .csv files is missing or possesses the wrong data type. For severe data errors or critical missing data, such that the program would not produce a reliable or useful result, the program shall also terminate.
+  - The software shall alert the user if data in the input .csv files is missing, possesses the wrong data format, or has an invalid value. For severe data errors or critical missing data, such that the program would not produce a reliable or useful result, the program shall also terminate.
     - Example: The program shall warn the user if the input is missing a max runtime. 
-    - Example: The program shall warn and terminate if the input is missing a Student ID.
+    - Example: The program shall warn and terminate if the input is missing a unique student identification number.
+    - Example: The program shall warn and terminate if any student identification numbers are not unique.
 - Output some measurable metric or &quot;score&quot; for the assignment.
 - The program shall assign rewards based on parameters in the settings.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
-- The field name where the program or user lists the student assignment is **assignment**. If this field is not present in the students .csv, the program shall create it.
+- The header label where the program or user lists the student assignment is **assignment**. If this field is not present in the students .csv, the program shall create it.
 
 - Operate in two modes: 'Assignment' mode and 'Scoring mode'
-  - In 'Assignment' mode, the program shall assign students to projects, as described previously.
+  - In 'Assignment' mode, the program shall assign students to projects, as previously described.
   - In 'Scoring' mode, the program shall score an assignment provided by the user, using the same mechanisms that the program uses to score its own solutions.
 
 - Have the following user-adjustable parameters:
-  - The above weight vectors (Points awarded for…)
+  - Weights (Points awarded for...)
   - &quot;Time cutoff&quot; for the algorithm to produce a solution
-  - Desired number of students assigned to a project (target)
-  - The number of students assigned to a project with a user-defined GPA range
-
-- The maximum number of English as a second language (ESL) students per project.
+  - Desired number of students assigned to a project
+  - The number of students assigned to a project with a user-defined GPA
+  - The maximum number of English as a Second Language (ESL) students per project.
 
 - Have the following user-adjustable weights:
-  - Student project preference
-  - GPA mixing (e.g., group GPA)
-  - Number of students per project (score)
+  - Student project preference score
+  - The number of students assigned to a project under a user-defined GPA
+  - Number of students per project
   - Maximum number of ESL students for a project
 - The program shall accept user-customized names for the input CSV files.
   - For purposes of this project, we refer to files as &quot;students.csv&quot;, &quot;settings.csv&quot;, and &quot;projects.csv&quot;, though these names are user-customizable.
