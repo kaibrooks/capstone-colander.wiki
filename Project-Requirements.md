@@ -117,10 +117,6 @@ _Shall:_
   - Label: **firstChoicePoints**
     - Parameters: Points
 
-  - Acceptable range of size of students in an assigned group.
-    Header labels: **minSize**, **maxSize**
-      - The user may overwrite on a per-project basis through the projects .csv file (minStudents, maxStudents)
-
 
 
 
