@@ -117,6 +117,9 @@ _Shall:_
   - Label: **firstChoicePoints**
     - Parameters: Points
 
+  - Label: **runtime**
+    - Parameters: Max (integer in minutes)
+    - Program will run for no more than an hour if parameter left empty.
 
 
 
