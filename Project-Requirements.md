@@ -99,24 +99,26 @@ _Shall:_
 
 - Accept a required User Settings .csv file containing the following information
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. The program requires a header for each column, listed in bold next to each entry. In this CSV, each parameter exists on a separate row, with a min value, max value, and points to accomplish said constraints as a header.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV, each parameter exists on a separate row, with a min value, max value, and points to accomplish said constraints as a header. The  label for each of these entries exists on the first column of this file. These constraints have a combination of minimum range, maximum range, and points associated with them, which we detail below. The program shall ignore unused parameter data.
 
-  - Points awarded for assigning a number of students within the project range. Header label: **weightTeamSize**
+  - Label: **teamSize**
+    - Parameters used: Min (minimum students on a team), Max (max students on a team), Points
+    - The program uses this parameter in the absence of any project-specific team size.
 
-  - Points awarded for giving each student their first choice. Header label: **weightFirstChoice**
+  - Label: **GPA**
+    - Parameters used: Min (minimum GPA cutoff), Points
 
-  - Points awarded for having more than n students with a low GPA per project. Header label: **weightMaxGPAThreshold**
+  - Label: **ESLStudents**
+    - Parameters: Max (maximum ESL students per team), Points
 
-  - Points awarded for having more than n ESL students per project. Header label: **weightMaxESL**
+  - Label: **priorityStudent**
+    - Parameters: Points
 
-  - Run-time of program. Header label: **maxRuntime**
-
-  - Global minimum project GPA threshold. Header label: **globalProjectGPAThreshold**
-
-  - Maximum number of ESL students per project. Header label: **maxESL**
+  - Label: **firstChoicePoints**
+    - Parameters: Points
 
   - Acceptable range of size of students in an assigned group.
-    Header label: **minSize** **maxSize**
+    Header labels: **minSize**, **maxSize**
       - The user may overwrite on a per-project basis through the projects .csv file (minStudents, maxStudents)
 
 
