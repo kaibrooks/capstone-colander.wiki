@@ -16,18 +16,18 @@ We propose a solution that automates this task by developing a program to assign
 
 - _Parameter_
 
-    A user-adjustable value used by a constraint. Not all constraints do not have parameters, as they either pass or fail outright. The program will not run if the user does not supply the necessary parameters.
+    A user-adjustable value used by a constraint. The program will not run if the user does not supply the necessary parameters.
   - Example: A project should have between M and N students per team, where M and N are parameters.
 
 - _Weight_
 
-    A user-adjustable reward for the algorithm accomplishing a given constraint. The program will not run without a provided set of weights if the user does not specify them. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
+    A user-adjustable reward for the algorithm accomplishing a given constraint. The program will not run without a provided set of weights. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
 
   - Example: If the algorithm assigns a student to their first choice, it receives a reward of X points.
   - Example: If the algorithm assigns too many students to a group, it receives a penalty of Y points.
 - _Solution_
 
-    An output of the program: an assignment of students into groups. The algorithm runs through many solutions, scores them, and presents the highest-scoring solution to the user.
+    An output of the program: an assignment of students into groups. The algorithm generates many solutions, scores them, and presents the highest-scoring solution to the user.
   - A &quot;valid solution&quot; is one where each student has an assignment, irrespective of any other constraint.
 - _Assignment_
 
@@ -37,13 +37,13 @@ We propose a solution that automates this task by developing a program to assign
     A value assigned to a solution, as the sum of the rewards granted by meeting its constraints, minus the sum of the penalties granted by failing to meet constraints. A higher score corresponds to a &quot;better&quot; solution (ie, a solution which satisfies more constraints or constraints with more weight). Unless expressed otherwise, &quot;score&quot; refers to the highest score given to the generated solution. In the event multiple algorithms develop solutions, we shall list the score for each algorithm, in a directly-comparable manner. References to the &quot;quality&quot; or &quot;goodness&quot; of a solution refer to this score. References to a &quot;reward&quot; or &quot;penalty&quot; increase or decrease this score.
 - _Option_
 
-    A user-adjustable value which does not alter an algorithms score.
+    A user-adjustable value which does not alter an algorithm's score.
   - Example: The user changes the name of the output file.
 
 - _Data Format_
 
     Each CSV file accepts three different sets of data that can be allowed, required, or recognized by the software:
-  - Allowed: Set of data untouched by the software (eg. global)
+  - Allowed: Set of data unused by the software
   - Required: Set of data needed to run the software (eg. parameters, constraints)
   - Recognized: Set of data used if included, but not required (eg. optional parameters)
 
@@ -54,7 +54,7 @@ Successful completion of this project will deliver the following deliverables:
 - Source code for the program
 - Makefile
 - Test cases to verify the deliverables
-- Checker: a separate program to validate the solution (could be repeated code from the scorer function)
+- Checker: a separate program to validate the scoring function of the solution (could be repeated code from the scorer function)
 
 Deliverables shall be rendered within ten (ten) weeks of approval of this document.
 
@@ -64,31 +64,35 @@ _Shall:_
 
 - Assign all students to capstone projects.
 
-    The program shall assign all students to projects. It shall do so in the way that generates the highest score. We shall penalize the solution for violating constraints.
+    The program shall assign all students to projects. 
 
-  - A "valid solution" must satisfy this requirement.
+  - A "valid solution", where every student is assigned, must satisfy this requirement.
   - The algorithm shall violate any other constraints if necessary to create a valid solution.
 
-- Accept a required Student .csv file.
+- Output a valid solution that generates the highest score possible.
+  - The solution's score is penalized for violating constraints.
 
-    The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Uncrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
+- The program shall accept user-customized names for the input CSV files.
+  - For purposes of this project, we refer to files as &quot;students.csv&quot;, &quot;settings.csv&quot;, and &quot;projects.csv&quot;, though these names are user-customizable.
+
+- Accept a required Student .csv (eg. students.csv) file.
+
+    The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
   - Each line would contain the following for each student:
-    - A unique student identification number. Header label: **studentID**
-    - Their GPA. Header label: **studentGPA**
+    - A unique student identification number (string: eg. 111222333). Header label: **studentID**
+    - Their GPA (string: eg. 3.14). Header label: **studentGPA**
     - An English as a second language (ESL) speaker flag. Header label: **studentESL**
       - To note a student as an ESL student, the user shall list a '1' in this column.
-      - A zero or empty field denotes the student is not an ESL student.
-    - Their project preferences, 1 through n. Header label: **studentChoice1** , **studentChoice2** , … **studentChoiceN**
+      - A '0' or empty field denotes the student is not an ESL student.
+    - Their project preferences (positive integer: eg. 2). Header label: **studentChoice**
     - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
       - To prioritize this student, the user shall list a '1' in this column.
-      - A zero or empty field denotes this student does not receive preferential placement
-    - Any disallowed group members for that student. Multiple student entries permitted. Header label: **studentAvoid1** , **studentAvoid2** , … **studentAvoidN**
+      - A '0' or empty field denotes this student does not receive preferential placement
+    - Any disallowed group members for that student. Multiple student entries permitted (string: eg. 111222333). Header label: **studentAvoid**
       - The user shall list that other student's unique identification number here
 
-
-
-- Accept a required Project .csv file.
+- Accept a required Project .csv (eg. projects.csv) file.
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
@@ -97,7 +101,7 @@ _Shall:_
     - Minimum number of students for each project. Header label: **minStudents**
     - Maximum number of students for each project. Header label: **maxStudents**
 
-- Accept a required User Settings .csv file containing the following information
+- Accept a required User Settings .csv (eg. settings.csv) file containing the following information
 
     This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each parameter exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to accomplish said constraints. The label for each of these entries exists on the first column of this file. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
@@ -124,11 +128,12 @@ _Shall:_
 
 
 - Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
+  - The header label where the program or user lists the student assignment is **assignment**. If this field is not present in the students .csv, the program shall create it.
 - Produce an output (.csv file) spreadsheet with the group assignment.
-  - The software shall output a .csv file identical to the input, only with the additions of the group assignments for each student.
-  - The software shall provide the score of such assignment to the user.
-- Run with a maximum time of 1 hour.
-  - The algorithm shall complete its computations within one hour, measured after the last user interaction after execution of the main program.
+  - The software shall produce an output (.csv file) identical to the input, only with the additions of the group assignments for each student.
+  - The software shall provide the score of such solution to the user.
+- Run with a maximum time of 1 hour unless it is specified by the user.
+  - The algorithm shall complete its computations within one hour unless specified, measured after the last user interaction after execution of the main program.
 - Warn if only an invalid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
 - Warn and/or stop execution if input data is missing or insufficient.
@@ -136,9 +141,7 @@ _Shall:_
     - Example: The program shall warn the user if the input is missing a max runtime. 
     - Example: The program shall warn and terminate if the input is missing a unique student identification number.
     - Example: The program shall warn and terminate if any student identification numbers are not unique.
-- Output some measurable metric or &quot;score&quot; for the assignment.
 - The program shall assign rewards based on parameters in the settings.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
-- The header label where the program or user lists the student assignment is **assignment**. If this field is not present in the students .csv, the program shall create it.
 
 - Operate in two modes: 'Assignment' mode and 'Scoring mode'
   - In 'Assignment' mode, the program shall assign students to projects, as previously described.
@@ -156,8 +159,7 @@ _Shall:_
   - The number of students assigned to a project under a user-defined GPA
   - Number of students per project
   - Maximum number of ESL students for a project
-- The program shall accept user-customized names for the input CSV files.
-  - For purposes of this project, we refer to files as &quot;students.csv&quot;, &quot;settings.csv&quot;, and &quot;projects.csv&quot;, though these names are user-customizable.
+
 
 _Should:_
 
