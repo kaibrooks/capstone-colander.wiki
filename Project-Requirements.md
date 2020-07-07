@@ -75,61 +75,53 @@ _Shall:_
     The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. Any field name not exceeding 256 characters is permitted. Uncrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, some are optional. The are described under each CSV input file description below:
 
   - Each line would contain the following for each student:
-    - A unique student identification number. Header label: **student\_id**
-    - Their GPA. Header label: **student\_gpa**
-    - An English as a second language (ESL) speaker flag. Header label: **student\_esl**
+    - A unique student identification number. Header label: **studentID**
+    - Their GPA. Header label: **studentGPA**
+    - An English as a second language (ESL) speaker flag. Header label: **studentESL**
       - To note a student as an ESL student, the user shall list a '1' in this column.
       - A zero or empty field denotes the student is not an ESL student.
-    - Their project preferences, 1 through n. Header label: **student\_choice\_1** , **student\_choice\_2** , … **student\_choice\_n**
-    - A flag prioritizing this student&#39;s first project choice. Header label: **student\_priority**
+    - Their project preferences, 1 through n. Header label: **studentChoice1** , **studentChoice2** , … **studentChoiceN**
+    - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
       - To prioritize this student, the user shall list a '1' in this column.
       - A zero or empty field denotes this student does not receive preferential placement
-    - Any disallowances for that student. Multiple student entries permitted. Header label: **student\_avoid\_1** , **student\_avoid\_2** , … **student\_avoid\_n**
+    - Any disallowances for that student. Multiple student entries permitted. Header label: **studentAvoid1** , **studentAvoid2** , … **studentAvoidN**
 
 - Accept a required Project .csv file.
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
   - Each line would contain the following for each project
-    - Project Identifier. Header label: **project\_id**
-    - Minimum number of students for each project. Header label: **min\_students**
-    - Maximum number of students for each project. Header label: **max\_students**
+    - Project Identifier. Header label: **projectID**
+    - Minimum number of students for each project. Header label: **minStudents**
+    - Maximum number of students for each project. Header label: **maxStudents**
 
 - Accept a required User Settings .csv file containing the following information
 
     This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. The program requires a header for each column, listed in bold next to each entry. In this CSV, each parameter exists on a separate row, with a min value, max value, and points to accomplish said constraints as a header.
 
-  - Points awarded for assigning a number of students within the project range.
+  - Points awarded for assigning a number of students within the project range. Header label: **weightTeamSize**
 
-    Header label: **weight\_team\_size**
+  - Points awarded for giving each student their first choice. Header label: **weightFirstChoice**
 
-  - Points awarded for giving each student their first choice.
+  - Points awarded for having more than n students with a low GPA per project. Header label: **weightMaxGPAThreshold**
 
-    Header label: **weight\_first\_choice**
-
-  - Points awarded for having more than n students with a low GPA per project.
-
-    Header label: **weight\_max\_gpa\_threshold**
-
-  - Points awarded for having more than n ESL students per project
-
-    Header label: **weight\_max\_esl**
+  - Points awarded for having more than n ESL students per project. Header label: **weightMaxESL**
 
   - Run-time of program.
 
-    Header label: **max\_runtime**
+    Header label: **maxRuntime**
 
   - Global minimum project GPA threshold.
 
-    Header label: **global\_project\_GPA\_threshold**
+    Header label: **globalProjectGPAThreshold**
 
   - Maximum number of ESL students per project.
 
-    Header label: **max\_esl**
+    Header label: **maxESL**
 
   - Acceptable range of size of students in an assigned group.
-    Header label: **min\_size **max\_size**
-    Note: This setting may be overwritten on a per-project basis through the projects .csv file (min\_students, max\_students)
+    Header label: **minSize **maxSize**
+    Note: This setting may be overwritten on a per-project basis through the projects .csv file (minStudents, maxStudents)
 
 
 
