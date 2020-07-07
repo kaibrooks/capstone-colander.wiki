@@ -16,12 +16,12 @@ We propose a solution that automates this task by developing a program to assign
 
 - _Parameter_
 
-    A user-adjustable value used by a constraint. Binary constraints do not have parameters, as they either pass or fail outright. The program will not run if the user does not supply the necessary parameters.
+    A user-adjustable value used by a constraint. Not all constraints do not have parameters, as they either pass or fail outright. The program will not run if the user does not supply the necessary parameters.
   - Example: A project should have between M and N students per team, where M and N are parameters.
 
 - _Weight_
 
-    A user-adjustable reward for the algorithm accomplishing a given constraint. The program will NOT run without a provided set of weights if the user does not specify them. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
+    A user-adjustable reward for the algorithm accomplishing a given constraint. The program will not run without a provided set of weights if the user does not specify them. Higher weights correspond to the algorithm putting more emphasis on meeting those constraints.
 
   - Example: If the algorithm assigns a student to their first choice, it receives a reward of 50 points.
   - Example: If the algorithm assigns too many students to a group, it receives a penalty of 300 points.
@@ -40,13 +40,13 @@ We propose a solution that automates this task by developing a program to assign
     A user-adjustable value which does not alter an algorithms score.
   - Example: The user changes the name of the output file.
 
-- _Data Type_
+- _Data Format_
 
-    Each CSV file accepts three different sets of data that can be allowed, required, or recognized by the software
+    Each CSV file accepts three different sets of data that can be allowed, required, or recognized by the software:
   - Allowed: Set of data untouched by the software (eg. global)
   - Required: Set of data needed to run the software (eg. parameters, constraints)
   - Recognized: Set of data used if included, but not required (eg. optional parameters)
-
+  - 
 
 ### <ins> Deliverables </ins>
 
@@ -78,8 +78,12 @@ _Shall:_
     - A unique student identification number. Header label: **student\_id**
     - Their GPA. Header label: **student\_gpa**
     - An English as a second language (ESL) speaker flag. Header label: **student\_esl**
+      - To note a student as an ESL student, the user shall list a '1' in this column.
+      - A zero or empty field denotes the student is not an ESL student.
     - Their project preferences, 1 through n. Header label: **student\_choice\_1** , **student\_choice\_2** , … **student\_choice\_n**
     - A flag prioritizing this student&#39;s first project choice. Header label: **student\_priority**
+      - To prioritize this student, the user shall list a '1' in this column.
+      - A zero or empty field denotes this student does not receive preferential placement
     - Any disallowances for that student. Multiple student entries permitted. Header label: **student\_avoid\_1** , **student\_avoid\_2** , … **student\_avoid\_n**
 
 - Accept a required Project .csv file.
@@ -144,7 +148,7 @@ _Shall:_
     - Example: The program shall warn and terminate if the input is missing a Student ID.
 - Output some measurable metric or &quot;score&quot; for the assignment.
 - The program shall assign rewards based on parameters in the settings.csv file. This file shall come with default rewards established through testing. The program shall respect user modification to these values.
-- The field name where the program or user lists the student assignment is **assignment**
+- The field name where the program or user lists the student assignment is **assignment**. If this field is not present in the students .csv, the program shall create it.
 
 - Operate in two modes: 'Assignment' mode and 'Scoring mode'
   - In 'Assignment' mode, the program shall assign students to projects, as described previously.
