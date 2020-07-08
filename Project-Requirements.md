@@ -115,8 +115,8 @@ _Shall:_
 
   - Label: **GPA**
     - Columns used: 
-     - Min: minimum GPA cutoff
-     - Points (weight)
+      - Min: minimum GPA cutoff
+      - Points (weight)
 
   - Label: **ESLStudents**
     - Columns used: 
@@ -133,7 +133,7 @@ _Shall:_
 
   - Label: **runtime**
     - Program will run for no more than an hour if parameter left empty.
-    - Parameters: 
+    - Columns used: 
        - Max: expects an integer in minutes 
 
 
