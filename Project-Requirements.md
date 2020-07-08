@@ -210,8 +210,8 @@ Settings.csv
 |-----------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
 | teamSize        | Target team size for each team                                                                                           | Integer       | 1 - n (eg. 4)          |
 | GPA             | Minimum GPA threshold                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
-| ESLStudents     | Maximum ESL students per team                                                                                            | Integer       | 1 - n (eg. 2)          |
-| priorityStudent | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 1 - n (eg. 100)        |
-| firstChoice     | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 1 - n (eg. 80)         |
+| ESLStudents     | Maximum ESL students per team                                                                                            | Integer       | 0 - n (eg. 2)          |
+| priorityStudent | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n (eg. 100)        |
+| firstChoice     | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 0 - n (eg. 80)         |
 | runTime         | Maximum run time specified in minutes                                                                                    | Integer       | 1 - n (eg. 15)         |
 
