@@ -103,7 +103,7 @@ _Shall:_
 
 - Accept a required User Settings .csv (eg. settings.csv) file containing the following information
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each parameter exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to accomplish said constraints. The label for each of these entries exists on the first column of this file. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the first column of this file. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
   - Label: **teamSize**
     - Parameters used: Min (minimum students on a team), Max (max students on a team), Points
