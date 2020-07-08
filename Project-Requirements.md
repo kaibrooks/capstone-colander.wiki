@@ -54,7 +54,6 @@ Successful completion of this project will deliver the following deliverables:
 - Source code for the program
 - Makefile
 - Test cases to verify the deliverables
-- Checker: a separate program to validate the scoring function of the solution (could be repeated code from the scorer function)
 
 Deliverables shall be rendered within ten (ten) weeks of approval of this document.
 
