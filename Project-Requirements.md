@@ -107,33 +107,33 @@ _Shall:_
 
   - Label: **teamSize**
     - The program uses these parameters in the absence of any project-specific team size.
-    - Columns used: 
+    - Headers used: 
       - Min: minimum students on a team (parameter)
       - Max: max students on a team (parameter)
       - Points (weight)
 
 
   - Label: **GPA**
-    - Columns used: 
+    - Headers used: 
       - Min: minimum GPA cutoff
       - Points (weight)
 
   - Label: **ESLStudents**
-    - Columns used: 
+    - Headers used: 
       - Max: maximum ESL students per team
       - Points (weight)
 
   - Label: **priorityStudent**
-    - Columns used:
+    - Header used:
       - Points (weight)
 
   - Label: **firstChoice**
-    - Columns used:
+    - Header used:
       - Points (weight)
 
   - Label: **runTime**
     - Program will run for no more than an hour if parameter left empty.
-    - Columns used: 
+    - Header used: 
        - Max: expects an integer in minutes 
 
 
