@@ -145,7 +145,7 @@ _Shall:_
   - The software shall produce an output (.csv file) identical to the input, only with the additions of the group assignments for each student.
   - The software shall provide the score of such solution to the user.
 - Run with a maximum time of 1 hour unless it is specified by the user.
-  - The algorithm shall complete its computations within one hour unless specified, measured after the last user interaction after execution of the main program.
+  - The algorithm shall complete its computations within one hour unless specified by the user, measured after the last user interaction after execution of the main program.
 - Warn if only an invalid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
 - Warn and/or stop execution if input data is missing or insufficient.
