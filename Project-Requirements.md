@@ -100,8 +100,8 @@ _Shall:_
 
   - Each line would contain the following for each project
     - Project Identifier. Header label: **projectID**
-    - Minimum number of students for each project. Header label: **minStudents**
-    - Maximum number of students for each project. Header label: **maxStudents**
+    - Minimum number of students for each project. Header label: **minTeamSize**
+    - Maximum number of students for each project. Header label: **maxTeamSize**
 
 - Accept a required User Settings .csv (eg. settings.csv) file containing the following information
 
@@ -202,8 +202,8 @@ Projects.csv
 | Data | Description | Variable Type | Range |
 |-|-|-|-|
 | projectID | Project number | Integer | 1 - n (eg. 2) |
-| minStudents | Minimum number of students for project | Integer | 1 - n (eg. 2) |
-| maxStudents | Maximum number of students for project | Integer | 1 - n (eg. 5) |
+| minTeamSize | Minimum number of students for project | Integer | 1 - n (eg. 2) |
+| maxTeamSize | Maximum number of students for project | Integer | 1 - n (eg. 5) |
 
 
 Settings.csv
