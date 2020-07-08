@@ -193,7 +193,7 @@ Students.csv
 | studentGPA      | Grade point average of the student | String        | 0.00 - 4.00 (eg. 3.14) |
 | studentESL      | Student is a non-native speaker    | Boolean       | (eg. 1)                |
 | studentChoice   | Project choice                     | Integer       | 1 - n (eg. 4)          |
-| studentPriority | Project priority choice            | Integer       | 1 - n (eg. 1)          |
+| studentPriority | Project priority choice            | Boolean       | (eg. 0)                |
 | studentAvoid    | Student not allowed together       | String        | (eg. 111222333)        |
 
 
