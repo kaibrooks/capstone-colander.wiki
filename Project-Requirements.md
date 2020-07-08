@@ -131,7 +131,7 @@ _Shall:_
     - Columns used:
       - Points (weight)
 
-  - Label: **runtime**
+  - Label: **runTime**
     - Program will run for no more than an hour if parameter left empty.
     - Columns used: 
        - Max: expects an integer in minutes 
