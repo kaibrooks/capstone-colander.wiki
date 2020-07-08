@@ -118,6 +118,7 @@ _Shall:_
   - Label: **GPA**
     - Headers used: 
       - Min: minimum GPA cutoff
+      - Max: maximum students with a low GPA per team
       - Points (weight)
 
   - Label: **ESLStudents**
