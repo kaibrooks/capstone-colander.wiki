@@ -193,23 +193,23 @@ Students.csv
 | studentGPA      | Grade point average of the student | String        | 0.00 - 4.00 (eg. 3.14) |
 | studentESL      | Student is a non-native speaker    | Boolean       | (eg. 1)                |
 | studentChoice   | Project choice                     | Integer       | 1 - n (eg. 4)          |
-| studentPriority | Project priority choice            | Boolean       | (eg. 0)                |
-| studentAvoid    | Student not allowed together       | String        | (eg. 111222333)        |
+| studentPriority | Project priority flag              | Boolean       | (eg. 0)                |
+| studentAvoid    | Students not allowed together      | String        | (eg. 111222333)        |
 
 
 Projects.csv
 | Data | Description | Variable Type | Range |
 |-|-|-|-|
 | projectID | Project number | Integer | 1 - n (eg. 2) |
-| minStudents | Minimum number of students for each project | Integer | 1 - n (eg. 2) |
-| maxStudents | Maximum number of students for each project | Integer | 1 - n (eg. 5) |
+| minStudents | Minimum number of students for project | Integer | 1 - n (eg. 2) |
+| maxStudents | Maximum number of students for project | Integer | 1 - n (eg. 5) |
 
 
 Settings.csv
 | Data            | Description                                                                                                              | Variable Type | Range                  |
 |-----------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
 | teamSize        | Target team size for each team                                                                                           | Integer       | 1 - n (eg. 4)          |
-| GPA             | Minimum GPA cutoff                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
+| GPA             | Minimum GPA threshold                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
 | ESLStudents     | Maximum ESL students per team                                                                                            | Integer       | 1 - n (eg. 2)          |
 | priorityStudent | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 1 - n (eg. 100)        |
 | firstChoice     | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 1 - n (eg. 80)         |
