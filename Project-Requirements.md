@@ -129,7 +129,7 @@ _Shall:_
 
   - Label: **firstChoice**
     - Header used:
-      - Points (weight)
+      - Points: full points value will be awarded only when the first choice is given otherwise the points will be decremented by the program for each subsequent choice (weight)
 
   - Label: **runTime**
     - Program will run for no more than an hour if parameter left empty.
