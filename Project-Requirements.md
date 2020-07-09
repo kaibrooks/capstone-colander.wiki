@@ -192,25 +192,59 @@ _May:_
 Students.csv
 | Data            | Description                        | Variable Type | Range                  |
 |-----------------|------------------------------------|---------------|------------------------|
-| studentID       | A unique number                    | Integer       | 1 - n (eg. 2)          |
-| studentGPA      | Grade point average of the student | String        | 0.00 - 4.00 (eg. 3.14) |
-| studentESL      | Student is a non-native speaker    | Boolean       | (eg. 1)                |
-| studentChoice   | Project choice                     | Integer       | 1 - n (eg. 4)          |
-| studentPriority | Project priority flag              | Boolean       | (eg. 0)                |
-| studentAvoid    | Students not allowed together      | String        | (eg. 111222333)        |
+| studentID       | A unique number                    | Integer       | 0 - 1E12      |
+| studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
+| studentESL      | Student is a non-native speaker    | Boolean       | 0 - 1                  |
+| studentChoice*   | Project choice                     | Integer       | 1 - ***
 
+Students.csv
+| Data            | Description                        | Variable Type | Range                  |
+|-----------------|------------------------------------|---------------|------------------------|
+| studentID       | A unique number                    | Integer       | 0 - 1E12      |
+| studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
+| studentESL      | Student is a non-native speaker    | Boolean       | 0 - 1                  |
+| studentChoice*   | Project choice                     | Integer       | 1 - n                  |
+| studentPriority* | Project priority flag              | Boolean       | 0 - 1                  |
+| studentAvoid*    | Students not allowed together      | Integer       | 0 - 1E12      |
+
+* The software accepts multiple rows of these types, noted 1-N
 
 Projects.csv
 | Data        | Description                            | Variable Type | Range         |
 |-------------|----------------------------------------|---------------|---------------|
-| projectID   | Project number                         | Integer       | 1 - n (eg. 2) |
-| minTeamSize | Minimum number of students for project | Integer       | 1 - n (eg. 2) |
-| maxTeamSize | Maximum number of students for project | Integer       | 1 - n (eg. 5) |
+| projectID   | Project number                         | Integer       | 1 - 1E12         |
+| minTeamSize | Minimum number of students for project | Integer       | 1 - 1E12         |
+| maxTeamSize | Maximum number of students for project | Integer       | 1 - 1E12         |
 
 Settings.csv
 | Data                  | Description                                                                                                              | Variable Type | Range                  |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
-| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - n (eg. 4)          |
+| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E12          |
+| GPA                   | Minimum GPA cutoff                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
+| ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - n (eg. 2)          |
+| priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n (eg. 100)        |
+| firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 0 - n (eg. 80)         |
+| runTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - n (eg. 15)         |
+| maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - n (eg. 2)          |
+| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - n (eg. 50)         |
+| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - n (eg. 60)         |
+| weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - n (eg. 40)         |                  |
+| studentPriority* | Project priority flag              | Boolean       | 0 - 1                  |
+| studentAvoid*    | Students not allowed together      | Integer       | 0 - 1E12      |
+
+* The software accepts multiple rows of these types, noted 1-N
+
+Projects.csv
+| Data        | Description                            | Variable Type | Range         |
+|-------------|----------------------------------------|---------------|---------------|
+| projectID   | Project number                         | Integer       | 1 - 1E12         |
+| minTeamSize | Minimum number of students for project | Integer       | 1 - 1E12         |
+| maxTeamSize | Maximum number of students for project | Integer       | 1 - 1E12         |
+
+Settings.csv
+| Data                  | Description                                                                                                              | Variable Type | Range                  |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
+| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E12          |
 | GPA                   | Minimum GPA cutoff                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
 | ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - n (eg. 2)          |
 | priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n (eg. 100)        |
