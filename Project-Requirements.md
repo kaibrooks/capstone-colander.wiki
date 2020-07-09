@@ -221,7 +221,3 @@ Settings.csv
 | weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - n (eg. 50)         |
 | weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - n (eg. 60)         |
 | weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - n (eg. 40)         |                  |
-| studentPriority* | Project priority flag              | Boolean       | 0 - 1                  |
-| studentAvoid*    | Students not allowed together      | Integer       | 0 - 1E12      |
-
-* The software accepts multiple rows of these types, noted 1-N
