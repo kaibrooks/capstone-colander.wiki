@@ -12,7 +12,7 @@
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Project Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
 * [Simulated Annealing Overview](https://github.com/kaibrooks/capstone-colander/wiki/Simulated-Annealing-%E2%80%93-Overview)
-* [Project Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requiremetns-Specifications)
+* [Software Requirements Specificaitons](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requirements-Specifications)
 
 ## Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
