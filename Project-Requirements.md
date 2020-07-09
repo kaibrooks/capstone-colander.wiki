@@ -83,8 +83,8 @@ _Shall:_
     The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
   - Each line would contain the following for each student:
-    - A unique student identification number (string: eg. 111222333). Header label: **studentID**
-    - Their GPA (string: eg. 3.14). Header label: **studentGPA**
+    - A unique student identification number. Header label: **studentID**
+    - Their GPA. Header label: **studentGPA**
     - An English as a second language (ESL) speaker flag. Header label: **studentESL**
       - To note a student as an ESL student, the user shall list a '1' in this column.
       - A '0' or empty field denotes the student is not an ESL student.
