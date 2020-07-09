@@ -80,7 +80,7 @@ _Shall:_
 
 - Accept a required Student (students.csv) file.
 
-    The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
+    The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
   - Each line would contain the following for each student:
     - A unique student identification number. Header label: **studentID**
@@ -101,12 +101,12 @@ _Shall:_
 
   - Each line would contain the following for each project
     - Project Identifier. Header label: **projectID**
-    - Minimum number of students for each project. Header label: **minTeamSize**
-    - Maximum number of students for each project. Header label: **maxTeamSize**
+    - Minimum number of students for each project. Optional field. Header label: **minTeamSize**
+    - Maximum number of students for each project. Optional field. Header label: **maxTeamSize**
 
 - Accept a required User Settings (settings.csv) file containing the following information
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the first column of this file. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the first column of this file, but not necessarily in the order listed below. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
   - Label: **teamSize**
     - The program uses these parameters in the absence of any project-specific team size.
@@ -150,7 +150,7 @@ _Shall:_
   - The software shall provide the score of such solution to the user.
 - Run with a maximum time of 1 hour unless it is specified by the user.
   - The algorithm shall complete its computations within one hour unless specified by the user, measured after the last user interaction after execution of the main program.
-- Warn if only an invalid solution exists.
+- Warn if no valid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
 - Warn and/or stop execution if input data is missing or insufficient.
   - The software shall alert the user if data in the input .csv files is missing, possesses the wrong data format, or has an invalid value. For severe data errors or critical missing data, such that the program would not produce a reliable or useful result, the program shall also terminate.
@@ -191,7 +191,7 @@ _May:_
 ***
 
 students.csv
-| Data            | Description                        | Variable Type | Accepted Values |
+| Field            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
 | studentID       | A unique number                    | Integer       | 0 - 2^64 |
 | studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
@@ -203,14 +203,14 @@ students.csv
 \* The software accepts multiple rows of these types, labeled 1-N
 
 projects.csv
-| Data        | Description                            | Variable Type | Accepted Values |
+| Field        | Description                            | Variable Type | Accepted Values |
 |-------------|----------------------------------------|---------------|---------------|
 | projectID   | Project number                         | Integer       | 1 - 2^64 |
 | minTeamSize | Minimum number of students for project | Integer       | 1 - 2^64 |
 | maxTeamSize | Maximum number of students for project | Integer       | 1 - 2^64 |
 
 settings.csv
-| Data                  | Description                                                                                                              | Variable Type | Accepted Values |
+| Field                  | Description                                                                                                              | Variable Type | Accepted Values |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
 | teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 2^64   |
 | GPA                   | Minimum GPA cutoff                                                                                                       | Float        | 0.00 - 4.00  |
