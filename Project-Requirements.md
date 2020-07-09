@@ -86,11 +86,11 @@ _Shall:_
     - An English as a second language (ESL) speaker flag. Header label: **studentESL**
       - To note a student as an ESL student, the user shall list a '1' in this column.
       - A '0' or empty field denotes the student is not an ESL student.
-    - Their project preferences (positive integer: eg. 2). Header label: **studentChoice**
+    - Their project preferences, 1 through n. Header: **studentChoice1**, **studentChoice2**, … **studentChoiceN**
     - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
       - To prioritize this student, the user shall list a '1' in this column.
       - A '0' or empty field denotes this student does not receive preferential placement
-    - Any disallowed group members for that student. Multiple student entries permitted (string: eg. 111222333). Header label: **studentAvoid**
+    - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoidN**, **studentAvoid2**, … **studentAvoidN**
       - The user shall list that other student's unique identification number here
 
 - Accept a required Project .csv (eg. projects.csv) file.
@@ -192,26 +192,26 @@ _May:_
 Students.csv
 | Data            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
-| studentID       | A unique number                    | Integer       | 0 - 1E12      |
+| studentID       | A unique number                    | Integer       | 0 - 1E18 |
 | studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
 | studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
 | studentChoiceN*   | Project choice                     | Integer       | 1 - n                  |
 | studentPriority | Project priority flag. Empty field sets value to 0              | Boolean       | 0 , 1                |
-| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 1E12      |
+| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 1E18 |
 
 * The software accepts multiple rows of these types, noted 1-N
 
 Projects.csv
 | Data        | Description                            | Variable Type | Accepted Values |
 |-------------|----------------------------------------|---------------|---------------|
-| projectID   | Project number                         | Integer       | 1 - 1E12         |
-| minTeamSize | Minimum number of students for project | Integer       | 1 - 1E12         |
-| maxTeamSize | Maximum number of students for project | Integer       | 1 - 1E12         |
+| projectID   | Project number                         | Integer       | 1 - 1E18 |
+| minTeamSize | Minimum number of students for project | Integer       | 1 - 1E18 |
+| maxTeamSize | Maximum number of students for project | Integer       | 1 - 1E18 |
 
 Settings.csv
 | Data                  | Description                                                                                                              | Variable Type | Accepted Values |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
-| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E12          |
+| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E18   |
 | GPA                   | Minimum GPA cutoff                                                                                                       | Real        | 0.00 - 4.00  |
 | ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - n           |
 | priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n         |
