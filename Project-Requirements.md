@@ -74,9 +74,11 @@ _Shall:_
   - The solution's score is penalized for violating constraints.
 
 - The program shall accept user-customized names for the input CSV files.
-  - For purposes of this project, we refer to files as &quot;students.csv&quot;, &quot;settings.csv&quot;, and &quot;projects.csv&quot;, though these names are user-customizable.
+  - For purposes of this project, we refer to files as &quot;students.csv&quot;, &quot;settings.csv&quot;, and &quot;projects.csv&quot;.
 
-- Accept a required Student .csv (eg. students.csv) file.
+- The program shall allow user-customizable names for the output CSV file.
+
+- Accept a required Student (students.csv) file.
 
     The first line of each CSV file contains a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
@@ -93,7 +95,7 @@ _Shall:_
     - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoidN**, **studentAvoid2**, … **studentAvoidN**
       - The user shall list that other student's unique identification number here
 
-- Accept a required Project .csv (eg. projects.csv) file.
+- Accept a required Project (projects.csv) file.
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
@@ -102,7 +104,7 @@ _Shall:_
     - Minimum number of students for each project. Header label: **minTeamSize**
     - Maximum number of students for each project. Header label: **maxTeamSize**
 
-- Accept a required User Settings .csv (eg. settings.csv) file containing the following information
+- Accept a required User Settings (settings.csv) file containing the following information
 
     This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the first column of this file. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
@@ -131,7 +133,7 @@ _Shall:_
 
   - Label: **firstChoice**
     - Header used:
-      - Points: full points value will be awarded only when the first choice is given otherwise the points will be decremented by the program for each subsequent choice (weight)
+      - Points: the program shall receive this reward when assigning a student to their first choice. The program shall receive a linearly-decreasing award for assignment of subsequent choices, down to zero for a non-chosen assignment.
 
   - Label: **runTime**
     - Program will run for no more than an hour if parameter left empty.
@@ -174,8 +176,7 @@ _Shall:_
   - Number of students per project
   - Maximum number of ESL students for a project
 
-note: All the data and their types to be used in the three required csv files can be found in the tables below following the end of the _May_ section.
-
+We list the above data types and their accepted values in the tables following the _May_ section.
 
 _Should:_
 
@@ -189,35 +190,35 @@ _May:_
 
 ***
 
-Students.csv
+students.csv
 | Data            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
-| studentID       | A unique number                    | Integer       | 0 - 1E18 |
-| studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
+| studentID       | A unique number                    | Integer       | 0 - 2^64 |
+| studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
 | studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
-| studentChoiceN*   | Project choice                     | Integer       | 1 - n                  |
+| studentChoiceN*   | Project choice                     | Integer       | 1 - 2^64                  |
 | studentPriority | Project priority flag. Empty field sets value to 0              | Boolean       | 0 , 1                |
-| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 1E18 |
+| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 2^64 |
 
-* The software accepts multiple rows of these types, noted 1-N
+\* The software accepts multiple rows of these types, labeled 1-N
 
-Projects.csv
+projects.csv
 | Data        | Description                            | Variable Type | Accepted Values |
 |-------------|----------------------------------------|---------------|---------------|
-| projectID   | Project number                         | Integer       | 1 - 1E18 |
-| minTeamSize | Minimum number of students for project | Integer       | 1 - 1E18 |
-| maxTeamSize | Maximum number of students for project | Integer       | 1 - 1E18 |
+| projectID   | Project number                         | Integer       | 1 - 2^64 |
+| minTeamSize | Minimum number of students for project | Integer       | 1 - 2^64 |
+| maxTeamSize | Maximum number of students for project | Integer       | 1 - 2^64 |
 
-Settings.csv
+settings.csv
 | Data                  | Description                                                                                                              | Variable Type | Accepted Values |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
-| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E18   |
-| GPA                   | Minimum GPA cutoff                                                                                                       | Real        | 0.00 - 4.00  |
-| ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - n           |
-| priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n         |
-| firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 0 - n         |
-| runTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - n          |
-| maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - n          |
-| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - n         |
-| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - n    |
-| weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - n         |                  |
+| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 2^64   |
+| GPA                   | Minimum GPA cutoff                                                                                                       | Float        | 0.00 - 4.00  |
+| ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - 2^64           |
+| priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - 2^64         |
+| firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 1 - 2^64         |
+| runTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - 2^64          |
+| maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - 2^64          |
+| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - 2^64         |
+| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - 2^64    |
+| weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - 2^64         |                  |
