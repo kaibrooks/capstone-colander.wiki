@@ -126,7 +126,7 @@ _Shall:_
 | teamSize              | Target team size for each team                                                                         | Integer       | 1 - 2^64        |
 | GPA                   | Minimum GPA cutoff                                                                                     | Float         | 0.00 - 4.00     |
 | studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                           | Integer       | 0 - 2^64        |
-| ESLStudents           | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
+| maxESLStudents        | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
 | maxRunTime            | Maximum run time specified in minutes                                                                  | Integer       | 1 - 2^64        |
 | weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                            | Integer       | 0 - 2^64        |
 | weightMaxESL          | Score for having less ESL students than ESLStudents per project                                        | Integer       | 0 - 2^64        |
