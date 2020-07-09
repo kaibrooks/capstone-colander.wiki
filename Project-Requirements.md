@@ -212,12 +212,12 @@ Settings.csv
 | Data                  | Description                                                                                                              | Variable Type | Accepted Values |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
 | teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E12          |
-| GPA                   | Minimum GPA cutoff                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
-| ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - n (eg. 2)          |
-| priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n (eg. 100)        |
-| firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 0 - n (eg. 80)         |
-| runTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - n (eg. 15)         |
-| maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - n (eg. 2)          |
-| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - n (eg. 50)         |
-| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - n (eg. 60)         |
-| weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - n (eg. 40)         |                  |
+| GPA                   | Minimum GPA cutoff                                                                                                       | Real        | 0.00 - 4.00  |
+| ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - n           |
+| priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - n         |
+| firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 0 - n         |
+| runTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - n          |
+| maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - n          |
+| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - n         |
+| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - n    |
+| weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - n         |                  |
