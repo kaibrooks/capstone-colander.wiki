@@ -119,6 +119,10 @@ _Shall:_
   - Label: **GPA**
     - Headers used: 
       - Min: minimum GPA cutoff
+      - Points (weight)
+
+  - Label: **studentGPAThreshold**
+    - Headers used: 
       - Max: maximum students with a low GPA per team
       - Points (weight)
 
@@ -210,15 +214,15 @@ projects.csv
 | maxTeamSize | Maximum number of students for project | Integer       | 1 - 2^64 |
 
 settings.csv
-| Field                  | Description                                                                                                              | Variable Type | Accepted Values |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
-| teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 2^64   |
-| GPA                   | Minimum GPA cutoff                                                                                                       | Float        | 0.00 - 4.00  |
-| ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - 2^64           |
-| priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - 2^64         |
-| firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 1 - 2^64         |
-| maxRunTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - 2^64          |
-| maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - 2^64          |
-| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - 2^64         |
-| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - 2^64    |
-| weightTeamSize        | Score for the number of students per project being within the teamSize range                                             | Integer       | 0 - 2^64         |                  |
+| Field                 | Description                                                                                            | Variable Type | Accepted Values |
+|-----------------------|--------------------------------------------------------------------------------------------------------|---------------|-----------------|
+| teamSize              | Target team size for each team                                                                         | Integer       | 1 - 2^64        |
+| GPA                   | Minimum GPA cutoff                                                                                     | Float         | 0.00 - 4.00     |
+| studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                           | Integer       | 0 - 2^64        |
+| ESLStudents           | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
+| maxRunTime            | Maximum run time specified in minutes                                                                  | Integer       | 1 - 2^64        |
+| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                            | Integer       | 0 - 2^64        |
+| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                        | Integer       | 0 - 2^64        |
+| weightTeamSize        | Score for the number of students per project being within the teamSize range                           | Integer       | 0 - 2^64        |
+| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                 | Interger      | 0 - 2^64        |
+| weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when giving  | Integer       | 0 - 2^64        |
