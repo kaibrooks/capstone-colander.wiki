@@ -190,26 +190,26 @@ _May:_
 ***
 
 Students.csv
-| Data            | Description                        | Variable Type | Range                  |
+| Data            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
 | studentID       | A unique number                    | Integer       | 0 - 1E12      |
 | studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
 | studentESL      | Student is a non-native speaker    | Boolean       | 0 - 1                  |
-| studentChoice*   | Project choice                     | Integer       | 1 - n                  |
-| studentPriority | Project priority flag              | Boolean       | 1, 0, or empty                  |
-| studentAvoid*    | Students not allowed together      | Integer       | 0 - 1E12      |
+| studentChoiceN*   | Project choice                     | Integer       | 1 - n                  |
+| studentPriority | Project priority flag. Empty field = 0              | Boolean       | 1, 0                 |
+| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 1E12      |
 
 * The software accepts multiple rows of these types, noted 1-N
 
 Projects.csv
-| Data        | Description                            | Variable Type | Range         |
+| Data        | Description                            | Variable Type | Accepted Values |
 |-------------|----------------------------------------|---------------|---------------|
 | projectID   | Project number                         | Integer       | 1 - 1E12         |
 | minTeamSize | Minimum number of students for project | Integer       | 1 - 1E12         |
 | maxTeamSize | Maximum number of students for project | Integer       | 1 - 1E12         |
 
 Settings.csv
-| Data                  | Description                                                                                                              | Variable Type | Range                  |
+| Data                  | Description                                                                                                              | Variable Type | Accepted Values |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------|---------------|------------------------|
 | teamSize              | Target team size for each team                                                                                           | Integer       | 1 - 1E12          |
 | GPA                   | Minimum GPA cutoff                                                                                                       | String        | 0.00 - 4.00 (eg. 2.50) |
