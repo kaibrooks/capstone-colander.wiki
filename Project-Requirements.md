@@ -78,36 +78,63 @@ _Shall:_
 
 - The program shall allow user-customizable names for the output CSV file.
 
-- Accept a required Student (students.csv) file.
+- **Accept a required Student (students.csv) file.**
 
-    The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
+   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
-  - Each line would contain the following for each student:
-    - A unique student identification number. Header label: **studentID**
-    - Their GPA. Header label: **studentGPA**
-    - An English as a second language (ESL) speaker flag. Header label: **studentESL**
-      - To note a student as an ESL student, the user shall list a '1' in this column.
-      - A '0' or empty field denotes the student is not an ESL student.
-    - Their project preferences, 1 through n. Header: **studentChoice1**, **studentChoice2**, … **studentChoiceN**
-    - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
-      - To prioritize this student, the user shall list a '1' in this column.
-      - A '0' or empty field denotes this student does not receive preferential placement
-    - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoidN**, **studentAvoid2**, … **studentAvoidN**
-      - The user shall list that other student's unique identification number here
+| Field            | Description                        | Variable Type | Accepted Values |
+|-----------------|------------------------------------|---------------|------------------------|
+| studentID       | A unique number                    | Integer       | 0 - 2^64 |
+| studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
+| studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
+| studentChoiceN*   | Project choice                     | Integer       | 1 - 2^64                  |
+| studentPriority | Project priority flag. Empty field sets value to 0              | Boolean       | 0 , 1                |
+| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 2^64 |
 
-- Accept a required Project (projects.csv) file.
+\* The software accepts multiple rows of these types, labeled 1-N
+
+- Description:
+  - An English as a second language (ESL) speaker flag. Header label: **studentESL**
+     - To note a student as an ESL student, the user shall list a '1' in this column.
+     - A '0' or empty field denotes the student is not an ESL student.
+  - Their project preferences, 1 through n. Header: **studentChoice1**, **studentChoice2**, … **studentChoiceN**
+  - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
+     - To prioritize this student, the user shall list a '1' in this column.
+     - A '0' or empty field denotes this student does not receive preferential placement
+  - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoidN**, **studentAvoid2**, … **studentAvoidN**
+     - The user shall list that other student's unique identification number here
+
+- **Accept a required Project (projects.csv) file.**
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column, listed in bold next to each entry.
 
-  - Each line would contain the following for each project
-    - Project Identifier. Header label: **projectID**
-    - Minimum number of students for each project. Optional field. Header label: **minTeamSize**
-    - Maximum number of students for each project. Optional field. Header label: **maxTeamSize**
+| Field        | Description                            | Variable Type | Accepted Values |
+|-------------|----------------------------------------|---------------|---------------|
+| projectID   | Project number                         | Integer       | 1 - 2^64 |
+| minTeamSize | Minimum number of students for project | Integer       | 1 - 2^64 |
+| maxTeamSize | Maximum number of students for project | Integer       | 1 - 2^64 |
+- Description:
+  - Minimum number of students for each project. Optional field. Header label: **minTeamSize**
+  - Maximum number of students for each project. Optional field. Header label: **maxTeamSize**
 
-- Accept a required User Settings (settings.csv) file containing the following information
+- **Accept a required User Settings (settings.csv) file containing the following information**
 
     This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the first column of this file, but not necessarily in the order listed below. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
+| Field                 | Description                                                                                            | Variable Type | Accepted Values |
+|-----------------------|--------------------------------------------------------------------------------------------------------|---------------|-----------------|
+| teamSize              | Target team size for each team                                                                         | Integer       | 1 - 2^64        |
+| GPA                   | Minimum GPA cutoff                                                                                     | Float         | 0.00 - 4.00     |
+| studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                           | Integer       | 0 - 2^64        |
+| ESLStudents           | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
+| maxRunTime            | Maximum run time specified in minutes                                                                  | Integer       | 1 - 2^64        |
+| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                            | Integer       | 0 - 2^64        |
+| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                        | Integer       | 0 - 2^64        |
+| weightTeamSize        | Score for the number of students per project being within the teamSize range                           | Integer       | 0 - 2^64        |
+| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                 | Interger      | 0 - 2^64        |
+| weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when giving  | Integer       | 0 - 2^64        |
+
+- Description:
   - Label: **teamSize**
     - The program uses these parameters in the absence of any project-specific team size.
     - Headers used: 
@@ -152,8 +179,6 @@ _Shall:_
 - Produce an output (.csv file) spreadsheet with the group assignment.
   - The software shall produce an output (.csv file) identical to the input, only with the additions of the group assignments for each student.
   - The software shall provide the score of such solution to the user.
-- Run with a maximum time of 1 hour unless it is specified by the user.
-  - The algorithm shall complete its computations within one hour unless specified by the user, measured after the last user interaction after execution of the main program.
 - Warn if no valid solution exists.
   - The software shall alert the user if the inputs or settings do not allow it to output a solution that assigns all students to a group.
 - Warn and/or stop execution if input data is missing or insufficient.
@@ -191,38 +216,3 @@ _May:_
 
 - Have GUI for user interaction.
 - Implement multiple algorithms.
-
-***
-
-students.csv
-| Field            | Description                        | Variable Type | Accepted Values |
-|-----------------|------------------------------------|---------------|------------------------|
-| studentID       | A unique number                    | Integer       | 0 - 2^64 |
-| studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
-| studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
-| studentChoiceN*   | Project choice                     | Integer       | 1 - 2^64                  |
-| studentPriority | Project priority flag. Empty field sets value to 0              | Boolean       | 0 , 1                |
-| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 2^64 |
-
-\* The software accepts multiple rows of these types, labeled 1-N
-
-projects.csv
-| Field        | Description                            | Variable Type | Accepted Values |
-|-------------|----------------------------------------|---------------|---------------|
-| projectID   | Project number                         | Integer       | 1 - 2^64 |
-| minTeamSize | Minimum number of students for project | Integer       | 1 - 2^64 |
-| maxTeamSize | Maximum number of students for project | Integer       | 1 - 2^64 |
-
-settings.csv
-| Field                 | Description                                                                                            | Variable Type | Accepted Values |
-|-----------------------|--------------------------------------------------------------------------------------------------------|---------------|-----------------|
-| teamSize              | Target team size for each team                                                                         | Integer       | 1 - 2^64        |
-| GPA                   | Minimum GPA cutoff                                                                                     | Float         | 0.00 - 4.00     |
-| studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                           | Integer       | 0 - 2^64        |
-| ESLStudents           | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
-| maxRunTime            | Maximum run time specified in minutes                                                                  | Integer       | 1 - 2^64        |
-| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                            | Integer       | 0 - 2^64        |
-| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                        | Integer       | 0 - 2^64        |
-| weightTeamSize        | Score for the number of students per project being within the teamSize range                           | Integer       | 0 - 2^64        |
-| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                 | Interger      | 0 - 2^64        |
-| weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when giving  | Integer       | 0 - 2^64        |
