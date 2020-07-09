@@ -131,7 +131,7 @@ _Shall:_
 | weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                            | Integer       | 0 - 2^64        |
 | weightMaxESL          | Score for having less ESL students than ESLStudents per project                                        | Integer       | 0 - 2^64        |
 | weightTeamSize        | Score for the number of students per project being within the teamSize range                           | Integer       | 0 - 2^64        |
-| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                 | Interger      | 0 - 2^64        |
+| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                 | Integer      | 0 - 2^64        |
 | weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when giving  | Integer       | 0 - 2^64        |
 
 - Description:
