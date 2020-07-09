@@ -196,7 +196,7 @@ Students.csv
 | studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
 | studentESL      | Student is a non-native speaker    | Boolean       | 0 - 1                  |
 | studentChoice*   | Project choice                     | Integer       | 1 - n                  |
-| studentPriority* | Project priority flag              | Boolean       | 0 - 1                  |
+| studentPriority | Project priority flag              | Boolean       | 1, 0, or empty                  |
 | studentAvoid*    | Students not allowed together      | Integer       | 0 - 1E12      |
 
 * The software accepts multiple rows of these types, noted 1-N
