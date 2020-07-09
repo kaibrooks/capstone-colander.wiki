@@ -174,7 +174,7 @@ _Shall:_
   - Number of students per project
   - Maximum number of ESL students for a project
 
-note: All the data and their types to be used in the three required csv files can be found in the tables below at the end of the _May_ section.
+note: All the data and their types to be used in the three required csv files can be found in the tables below following the end of the _May_ section.
 
 
 _Should:_
