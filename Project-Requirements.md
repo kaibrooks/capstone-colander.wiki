@@ -6,7 +6,7 @@ Every year, the Electrical and Computer Engineering capstone program coordinator
 
 However, this method is slow, labor-intensive, and lacks a measurable scoring mechanism to determine the solution&#39;s quality. Furthermore, this system does not inherently possess a rigorous, repeatable decision-making methodology.
 
-We propose a solution that automates this task by developing a program to assign students to capstone projects algorithmically. The user supplies a CSV (.csv) file with the students, their group selections, constraints, and other relevant information. The program outputs a file with each student&#39;s group assignment, as well as a score representing the quality of the overall solution.
+We propose a solution that automates this task by developing a program to assign students to capstone projects algorithmically. The user supplies three CSV (.csv) files with the students, their group selections, constraints, and other relevant information. The program outputs a file with each student&#39;s group assignment, as well as a score representing the quality of the overall solution.
 
 ### <ins> Definitions: </ins>
 * _Constraint_
@@ -217,7 +217,7 @@ settings.csv
 | ESLStudents           | Maximum ESL students per team                                                                                            | Integer       | 1 - 2^64           |
 | priorityStudent       | Score for giving a student with the studentPriority flag their first choice project                                      | Integer       | 0 - 2^64         |
 | firstChoice           | Score for giving a student their first choice.  The program will auto-decrement this score when giving 2nd or 3rd choice | Integer       | 1 - 2^64         |
-| runTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - 2^64          |
+| maxRunTime               | Maximum run time specified in minutes                                                                                    | Integer       | 1 - 2^64          |
 | maxLowGPA             | Maximum number of students allowed onto a project with a GPA below the threshold                                         | Integer       | 0 - 2^64          |
 | weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                                              | Integer       | 0 - 2^64         |
 | weightMaxESL          | Score for having less ESL students than ESLStudents per project                                                          | Integer       | 0 - 2^64    |
