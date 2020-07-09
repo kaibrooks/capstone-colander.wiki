@@ -124,7 +124,7 @@ _Shall:_
 | Field                 | Description                                                                                            | Variable Type | Accepted Values |
 |-----------------------|--------------------------------------------------------------------------------------------------------|---------------|-----------------|
 | teamSize              | Target team size for each team                                                                         | Integer       | 1 - 2^64        |
-| GPA                   | Minimum GPA cutoff                                                                                     | Float         | 0.00 - 4.00     |
+| minGPACutoff          | Global project GPA minimum                                                                             | Float         | 0.00 - 4.00     |
 | studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                           | Integer       | 0 - 2^64        |
 | maxESLStudents        | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
 | maxRunTime            | Maximum run time specified in minutes                                                                  | Integer       | 1 - 2^64        |
