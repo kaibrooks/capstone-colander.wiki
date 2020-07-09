@@ -194,9 +194,9 @@ Students.csv
 |-----------------|------------------------------------|---------------|------------------------|
 | studentID       | A unique number                    | Integer       | 0 - 1E12      |
 | studentGPA      | Grade point average of the student | Real          | 0.00 - 4.00            |
-| studentESL      | Student is a non-native speaker    | Boolean       | 0 - 1                  |
+| studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
 | studentChoiceN*   | Project choice                     | Integer       | 1 - n                  |
-| studentPriority | Project priority flag. Empty field = 0              | Boolean       | 1, 0                 |
+| studentPriority | Project priority flag. Empty field sets value to 0              | Boolean       | 0 , 1                |
 | studentAvoidN*    | Students not allowed together      | Integer       | 0 - 1E12      |
 
 * The software accepts multiple rows of these types, noted 1-N
