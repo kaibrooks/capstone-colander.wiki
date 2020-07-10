@@ -80,29 +80,31 @@ _Shall:_
 
 - **Accept a required Student (students.csv) file.**
 
-   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. Some field names are required, others are optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
+   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. All field names are required, but the data is optional. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
 
 | Field            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
 | studentID       | A unique number                    | Integer       | 0 - 2^64 |
 | studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
-| studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
-| studentChoiceN*   | Student's choice of projects                     | Integer       | 1 - 2^64                  |
-| studentPriority | POptional constraint - Flag to indicate student gets the first project choice. Empty field sets value to 0              | Boolean       | 0 , 1                |
+| studentESL      | Student is a non-native speaker. Empty field sets value to 0   | Boolean    | 0 , 1        |
+| studentChoiceN* | Student's choice of projects                     | Integer       | 1 - 2^64                  |
+| studentPriority | Flag to indicate the student gets their first project choice. Empty field sets value to 0      | Boolean       | 0 , 1                |
 | studentAvoidN*    | Other student this one cannot group with      | Integer       | 0 - 2^64 |
 
-\* The software accepts multiple rows of these types, labeled 1-N
+\* The software accepts multiple columns of these types, labeled 1-N
 
 - Description:
   - An English as a second language (ESL) speaker flag. Header label: **studentESL**
      - To note a student as an ESL student, the user shall list a '1' in this column.
      - A '0' or empty field denotes the student is not an ESL student.
   - Their project preferences, 1 through n. Header: **studentChoice1**, **studentChoice2**, … **studentChoiceN**
+     - studentChoice1  is a required column, more are optional.
   - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
      - To prioritize this student, the user shall list a '1' in this column.
      - A '0' or empty field denotes this student does not receive preferential placement
-  - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoidN**, **studentAvoid2**, … **studentAvoidN**
+  - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoid1**, **studentAvoid2**, … **studentAvoidN**
      - The user shall list that other student's unique identification number here
+     - studentAvoid1 is a required column, more are optional.
 
 - **Accept a required Project (projects.csv) file.**
 
