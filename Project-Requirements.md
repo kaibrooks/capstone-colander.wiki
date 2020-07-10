@@ -104,7 +104,7 @@ _Shall:_
      - A '0' or empty field denotes this student does not receive preferential placement
   - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoid1**, **studentAvoid2**, … **studentAvoidN**
      - The user shall list that other student's studentID number here.
-     - This field is optional and the user can omit it or leave it empty.
+     - This field is optional and the user can leave it empty.
 
 - **Accept a required Project (projects.csv) file.**
 
@@ -122,7 +122,7 @@ _Shall:_
 
 - **Accept a required User Settings (settings.csv) file containing the following information**
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a separate row. It contains column headers for minimum value, labeled **“min”**, and maximum value labeled **“max”** for constraints. It additionally includes points for the associated constraints, labeled **“points”**. The label for each of these entries exists on the column of this file labeled **“name”**. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a separate row. It contains column headers for minimum value, labeled **“min”**, and maximum value labeled **“max”** for constraints. It additionally includes points used when scoring for the associated constraints, labeled **“points”**. The label for each of these entries exists on the column of this file labeled **“name”**. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
 | Field Name                | Description                                                                                                                                                                 | Variable Type | Accepted Values |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
@@ -134,7 +134,7 @@ _Shall:_
 | weightMaxLowGPAStudents | Score for having fewer students with a low GPA than maxLowGPAStudents                                                                                                | Integer       | 0 - 2^64        |
 | weightMaxESLStudents          | Score for having fewer ESL students than maxESLStudents per project                                                                                                         | Integer       | 0 - 2^64        |
 | weightTeamSize        | Score for the number of students per project being within the teamSize range                                                                                                | Integer       | 0 - 2^64        |
-| weightStudentPriority | Score for giving a student with the studentPriority flag of their first choice project                                                                                      | Integer       | 0 - 2^64        |
+| weightStudentPriority | Score for giving a student with the studentPriority flag their first choice project                                                                                      | Integer       | 0 - 2^64        |
 | weightStudentChoice1     | Score for giving a student their first choice. The program will reward a diminishing score not to exceed this value to assignment of subsequent choices. | Integer       | 0 - 2^64        |
 | weightAvoid           | Score for not placing a student with a listed disallowed student.                                                                                                         | Integer       | 0 - 2^64        |
 
@@ -142,10 +142,10 @@ _Shall:_
 
 | Name                            | Constraint Description                                                                                                 | Score Name              |
 |---------------------------------|------------------------------------------------------------------------------------------------------------------------|-------------------------|
-| Team Size Constraint            | Ensure project team sizes are within _minTeamSize_ and _maxTeamSize_                                                       | weightTeamSize          |
+| Team Size Constraint            | Ensure project team sizes are within _minTeamSize_ and _maxTeamSize_                                                     | weightTeamSize          |
 | Low GPA Constraint              | Ensure no more than _maxLowGPAStudents_ of students with _studentGPA_ < _lowGPAThreshold_ are on the same team               | weightMaxLowGPAStudents |
 | ESL Student Constraint          | Ensure a group has no more than _maxESLStudents_ are on a team together                                                  | weightMaxESLStudents            |
-| Student's Project Choice        | Ensure a student gets a higher preferred project choice, listed in _studentChoiceN_                                      | weightStudentChoice1       |
+| Student's Project Choice Constraint        | Ensure a student gets a higher preferred project choice, listed in _studentChoiceN_                                      | weightStudentChoice1       |
 | Student First Choice Constraint | Optional constraint - Ensure a student with the _studentPriority_ flag gets the Project listed in their **'studentChoice1'** | weightStudentPriority   |
 | Student Disallowance Constraint | Optional constraint - Ensure a student does not work with a disallowed student, listed in _studentAvoidN_                | weightAvoid             |
 
