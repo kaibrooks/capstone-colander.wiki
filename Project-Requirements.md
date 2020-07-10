@@ -142,7 +142,7 @@ _Shall:_
 
 | Name                            | Constraint Description                                                                                                 | Score Name              |
 |---------------------------------|------------------------------------------------------------------------------------------------------------------------|-------------------------|
-| Team Size Constraint            | Ensure project team sizes are within _minTeamSize_ and _maxTeamSize_                                                     | weightTeamSize          |
+| Team Size Constraint            | Ensure project team sizes are within _minTeamSize_ and _maxTeamSize_. If the fields are left blank in the project.csv file, the program will look to the settings.csv file's _teamSize_ min and and max fields to determine the project's team size.                                                   | weightTeamSize          |
 | Low GPA Constraint              | Ensure no more than _maxLowGPAStudents_ of students with _studentGPA_ < _lowGPAThreshold_ are on the same team               | weightMaxLowGPAStudents |
 | ESL Student Constraint          | Ensure a group has no more than _maxESLStudents_ are on a team together                                                  | weightMaxESLStudents            |
 | Student's Project Choice Constraint        | Ensure a student gets a higher preferred project choice, listed in _studentChoiceN_                                      | weightStudentChoice1       |
