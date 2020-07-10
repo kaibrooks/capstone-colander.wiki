@@ -136,7 +136,7 @@ _Shall:_
 | weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when assigning a student subsequent choices, down to zero for an unlisted choice. | Integer       | 0 - 2^64        |
 | weightAvoid           | Score for not placing a student with the listed disallowed student.                                                                                                         | Integer       | 0 - 2^64        |
 
-- The table below shows each constraint used in the program and the associated parameters and names of score for the corresponding constraint.
+- The table below shows each constraint used in the program and the associated parameters and the name of the score for the corresponding constraint.
 
 | Constraint Name | Constraint Description                                                       | Parameters Used          | Score Name            |
 |-----------------|------------------------------------------------------------------------------|--------------------------|-----------------------|
