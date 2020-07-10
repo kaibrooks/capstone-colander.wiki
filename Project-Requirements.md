@@ -80,11 +80,11 @@ _Shall:_
 
 - **Accept a required Student (students.csv) file.**
 
-   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. The user shall not duplicate names of the labels present in this document, as the program reserves those names. We describe these labels under each CSV input file description below:
+   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. The user shall not duplicate names of the labels present in this document, as the program reserves those names. This file contains column headers labeled **“studentID”** for a unique student number, **“studentGPA”** for a student’s GPA, and **“studentChoice1”** for indicating a student’s first choice of project. We describe these labels in detail below.
 
 | Field            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
-| studentID       | A unique number                    | Integer       | 0 - 2^64 |
+| studentID       | A unique number representing an individual student                    | Integer       | 0 - 2^64 |
 | studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
 | studentESL      | Student is a non-native speaker. Empty field sets value to 0   | Boolean    | 0 , 1        |
 | studentChoiceN* | Student's choice of projects                     | Integer       | 1 - 2^64                  |
@@ -103,17 +103,16 @@ _Shall:_
      - To prioritize this student, the user shall list a '1' in this column.
      - A '0' or empty field denotes this student does not receive preferential placement
   - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoid1**, **studentAvoid2**, … **studentAvoidN**
-     - The user shall list that other student's studentID number here
-     - studentAvoid1 is a required column, more are optional.
-     - This field can be left empty.
+     - The user shall list that other student's studentID number here.
+     - This field is optional and the user can omit it or leave it empty.
 
 - **Accept a required Project (projects.csv) file.**
 
-    This file contains a list of projects and their associated information, such as project number. The program requires a header for each column.
+    This file contains a list of projects and their associated information, such as project number. The program requires a header for each column. The file contains a column header called **“projectID”** that lists a unique project number.
 
 | Field        | Description                            | Variable Type | Accepted Values |
 |-------------|----------------------------------------|---------------|---------------|
-| projectID   | Project number                         | Integer       | 1 - 2^64 |
+| projectID   | A unique number representing a specific project                       | Integer       | 1 - 2^64 |
 | minTeamSize | Minimum number of students for project | Integer       | 1 - 2^64 |
 | maxTeamSize | Maximum number of students for project | Integer       | 1 - 2^64 |
 - Description:
@@ -123,36 +122,36 @@ _Shall:_
 
 - **Accept a required User Settings (settings.csv) file containing the following information**
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a separate row. It contains column headers for minimum value and maximum value for constraints, as well as well as points for the associated constraints. The label for each of these entries exists on the column of this file labeled 'name'. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a separate row. It contains column headers for minimum value, labeled **“min”**, and maximum value labeled **“max”** for constraints. It additionally includes points for the associated constraints, labeled **“points”**. The label for each of these entries exists on the column of this file labeled **“name”**. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
-| Field                 | Description                                                                                                                                                                 | Variable Type | Accepted Values |
+| Field Name                | Description                                                                                                                                                                 | Variable Type | Accepted Values |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
 | teamSize              | Target team size for each team                                                                                                                                              | Integer       | 1 - 2^64        |
-| GPAThreshold          | GPAs below this cutoff qualify as "low GPA"s                                                                                                                                           | Float         | 0.00 - 4.00     |
-| maxGPAThreshold   | Maximum number of students allowed onto a project with a GPA below GPAThreshold                                                                                              | Integer       | 0 - 2^64        |
+| lowGPAThreshold          | GPAs below this cutoff qualify as "low GPA"s                                                                                                                                           | Float         | 0.00 - 4.00     |
+| maxLowGPAStudents   | Maximum number of students allowed onto a project with a GPA below lowGPAThreshold                                                                                              | Integer       | 0 - 2^64        |
 | maxESLStudents        | Maximum ESL students allowed per team                                                                                                                                       | Integer       | 1 - 2^64        |
 | maxRunTime            | Maximum run time specified in minutes                                                                                                                                     | Integer       | 1 - 2^64        |
-| weightMaxGPAThreshold | Score for having fewer students with a low GPA than maxGPAThreshold in the project                                                                                                | Integer       | 0 - 2^64        |
-| weightMaxESL          | Score for having fewer ESL students than maxESLStudents per project                                                                                                         | Integer       | 0 - 2^64        |
+| weightMaxLowGPAStudents | Score for having fewer students with a low GPA than maxLowGPAStudents                                                                                                | Integer       | 0 - 2^64        |
+| weightMaxESLStudents          | Score for having fewer ESL students than maxESLStudents per project                                                                                                         | Integer       | 0 - 2^64        |
 | weightTeamSize        | Score for the number of students per project being within the teamSize range                                                                                                | Integer       | 0 - 2^64        |
-| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                                                                                      | Integer       | 0 - 2^64        |
-| weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when assigning a student subsequent choices, down to zero for an unlisted choice. | Integer       | 0 - 2^64        |
-| weightAvoid           | Score for not placing a student with the listed disallowed student.                                                                                                         | Integer       | 0 - 2^64        |
+| weightStudentPriority | Score for giving a student with the studentPriority flag of their first choice project                                                                                      | Integer       | 0 - 2^64        |
+| weightStudentChoice1     | Score for giving a student their first choice. The program will reward a diminishing score not to exceed this value to assignment of subsequent choices. | Integer       | 0 - 2^64        |
+| weightAvoid           | Score for not placing a student with a listed disallowed student.                                                                                                         | Integer       | 0 - 2^64        |
 
-- The table below shows each constraint used in the program and the associated parameters and the name of the score for the corresponding constraint.
+- The table below shows each constraint used in the program and the associated parameters and the name of the score for the corresponding constraint. In this table, we denote parameters by using italics.
 
-| Constraint Name | Constraint Description                                                       | Parameters Used          | Score Name            |
-|-----------------|------------------------------------------------------------------------------|--------------------------|-----------------------|
-| teamSize        | Target team size for each team                                               | minTeamSize, maxTeamSize | weightTeamSize        |
-| GPAThreshold    | GPAs below this cutoff qualify as "low GPA"s                                 | maxGPAThreshold          | weightMaxGPAThreshold |
-| maxESLStudents  | Maximum ESL students allowed per team                                        |                          | weightMaxESL          |
-| studentPriority | Optional constraint - Flag to indicate student gets the first project choice |                          | weightPriorityStudent |
-| studentChoiceN* | Student's choice of projects                                                 |                          | weightFirstChoice     |
-| studentAvoidN*  | Optional constraint - other student this one cannot group with                  |                          | weightAvoid           |
+| Name                            | Constraint Description                                                                                                 | Score Name              |
+|---------------------------------|------------------------------------------------------------------------------------------------------------------------|-------------------------|
+| Team Size Constraint            | Ensure project team sizes are within _minTeamSize_ and _maxTeamSize_                                                       | weightTeamSize          |
+| Low GPA Constraint              | Ensure no more than _maxLowGPAStudents_ of students with _studentGPA_ < _lowGPAThreshold_ are on the same team               | weightMaxLowGPAStudents |
+| ESL Student Constraint          | Ensure a group has no more than _maxESLStudents_ are on a team together                                                  | weightMaxESLStudents            |
+| Student's Project Choice        | Ensure a student gets a higher preferred project choice, listed in _studentChoiceN_                                      | weightStudentChoice1       |
+| Student First Choice Constraint | Optional constraint - Ensure a student with the _studentPriority_ flag gets the Project listed in their **'studentChoice1'** | weightStudentPriority   |
+| Student Disallowance Constraint | Optional constraint - Ensure a student does not work with a disallowed student, listed in _studentAvoidN_                | weightAvoid             |
 
 
 - Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
-  - The header label where the program or user lists the student assignment is **assignment**. If this field is not present in the students .csv, the program shall create it.
+  - The header label where the program or user lists the student assignment is **"assignment"**. If this field is not present in the students .csv, the program shall create it.
 - Produce an output (.csv file) spreadsheet with the group assignment.
   - The software shall produce an output (.csv file) identical to the input, only with the additions of the group assignments for each student.
   - The software shall provide the score of such solution to the user.
