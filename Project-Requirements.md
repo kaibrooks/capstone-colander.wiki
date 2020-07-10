@@ -89,7 +89,7 @@ _Shall:_
 | studentESL      | Student is a non-native speaker. Empty field sets value to 0   | Boolean    | 0 , 1        |
 | studentChoiceN* | Student's choice of projects                     | Integer       | 1 - 2^64                  |
 | studentPriority | Flag to indicate the student gets their first project choice. Empty field sets value to 0      | Boolean       | 0 , 1                |
-| studentAvoidN*    | Other student this one cannot group with      | Integer       | 0 - 2^64 |
+| studentAvoidN*    | Other studentID this one cannot group with      | Integer       | 0 - 2^64 |
 
 \* The software accepts multiple columns of these types, labeled 1-N
 
