@@ -103,7 +103,7 @@ _Shall:_
      - To prioritize this student, the user shall list a '1' in this column.
      - A '0' or empty field denotes this student does not receive preferential placement
   - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoid1**, **studentAvoid2**, … **studentAvoidN**
-     - The user shall list that other student's unique identification number here
+     - The user shall list that other student's studentID number here
      - studentAvoid1 is a required column, more are optional.
 
 - **Accept a required Project (projects.csv) file.**
