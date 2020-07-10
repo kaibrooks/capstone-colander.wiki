@@ -6,7 +6,7 @@ Every year, the Electrical and Computer Engineering capstone program coordinator
 
 However, this method is slow, labor-intensive, and lacks a measurable scoring mechanism to determine the solution&#39;s quality. Furthermore, this system does not inherently possess a rigorous, repeatable decision-making methodology.
 
-We propose a solution that automates this task by developing a program to assign students to capstone projects algorithmically. The user supplies three CSV (.csv) files with one containing student information, students, their group selections, constraints, and other relevant information. The second containing project information and a third containing user settings. The program outputs a file with each student&#39;s group assignment, as well as a score representing the quality of the overall solution.
+We propose a solution that automates this task by developing a program to assign students to capstone projects algorithmically. The user supplies three CSV (.csv) files with one containing student information. The second containing project information and a third containing user settings. The program outputs a file with each student&#39;s group assignment, as well as a score representing the quality of the overall solution.
 
 ### <ins> Definitions: </ins>
 * _Constraint_
