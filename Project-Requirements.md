@@ -87,9 +87,9 @@ _Shall:_
 | studentID       | A unique number                    | Integer       | 0 - 2^64 |
 | studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
 | studentESL      | Student is a non-native speaker. Empty field sets value to 0    | Boolean       | 0 , 1                  |
-| studentChoiceN*   | Project choice                     | Integer       | 1 - 2^64                  |
-| studentPriority | Project priority flag. Empty field sets value to 0              | Boolean       | 0 , 1                |
-| studentAvoidN*    | Students not allowed together      | Integer       | 0 - 2^64 |
+| studentChoiceN*   | Student's choice of projects                     | Integer       | 1 - 2^64                  |
+| studentPriority | POptional constraint - Flag to indicate student gets the first project choice. Empty field sets value to 0              | Boolean       | 0 , 1                |
+| studentAvoidN*    | Other student this one cannot group with      | Integer       | 0 - 2^64 |
 
 \* The software accepts multiple rows of these types, labeled 1-N
 
@@ -116,62 +116,36 @@ _Shall:_
 - Description:
   - Minimum number of students for each project. Optional field. Header label: **minTeamSize**
   - Maximum number of students for each project. Optional field. Header label: **maxTeamSize**
+  - minTeamSize and maxTeamSize are fields that are not required for this file but recognized. If these fields have missing values, the program shall default to the corresponding value of teamSize from the User Settings file.
 
 - **Accept a required User Settings (settings.csv) file containing the following information**
 
-    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the first column of this file, but not necessarily in the order listed below. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
+    This file contains various user-customizable settings and the rewards granted to the algorithm for adhering to different constraints. In this CSV file, each constraint exists on a _separate row_, with headers for minimum value and maximum value for constraints, as well as points to associated with said constraints. The label for each of these entries exists on the column of this file labeled 'name'. Not all entries use every parameter, and we note their use below. The program shall ignore unused parameter data.
 
-| Field                 | Description                                                                                            | Variable Type | Accepted Values |
-|-----------------------|--------------------------------------------------------------------------------------------------------|---------------|-----------------|
-| teamSize              | Target team size for each team                                                                         | Integer       | 1 - 2^64        |
-| minGPACutoff          | Global project GPA minimum                                                                             | Float         | 0.00 - 4.00     |
-| studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                           | Integer       | 0 - 2^64        |
-| maxESLStudents        | Maximum ESL students per team                                                                          | Integer       | 1 - 2^64        |
-| maxRunTime            | Maximum run time specified in minutes                                                                  | Integer       | 1 - 2^64        |
-| weightMaxGPAThreshold | Score for having less students with a low GPA than maxLowGPA in the project                            | Integer       | 0 - 2^64        |
-| weightMaxESL          | Score for having less ESL students than ESLStudents per project                                        | Integer       | 0 - 2^64        |
-| weightTeamSize        | Score for the number of students per project being within the teamSize range                           | Integer       | 0 - 2^64        |
-| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                 | Integer      | 0 - 2^64        |
-| weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when giving  | Integer       | 0 - 2^64        |
+| Field                 | Description                                                                                                                                                                 | Variable Type | Accepted Values |
+|-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
+| teamSize              | Target team size for each team                                                                                                                                              | Integer       | 1 - 2^64        |
+| minGPACutoff          | Global project minimum GPA cutoff                                                                                                                                           | Float         | 0.00 - 4.00     |
+| studentGPAThreshold   | Maximum number of students allowed onto a project with a GPA below threshold                                                                                                | Integer       | 0 - 2^64        |
+| maxESLStudents        | Maximum ESL students allowed per team                                                                                                                                       | Integer       | 1 - 2^64        |
+| maxRunTime            | Maximum run time specified in minutes                                                                                                                                       | Integer       | 1 - 2^64        |
+| weightMaxGPAThreshold | Score for having fewer students with a low GPA than maxLowGPA in the project                                                                                                | Integer       | 0 - 2^64        |
+| weightMaxESL          | Score for having fewer ESL students than maxESLStudents per project                                                                                                         | Integer       | 0 - 2^64        |
+| weightTeamSize        | Score for the number of students per project being within the teamSize range                                                                                                | Integer       | 0 - 2^64        |
+| weightPriorityStudent | Score for giving a student with the studentPriority flag of their first choice project                                                                                      | Integer       | 0 - 2^64        |
+| weightFirstChoice     | Score for giving a student their first choice. The program will auto-decrement this score when assigning a student subsequent choices, down to zero for an unlisted choice. | Integer       | 0 - 2^64        |
+| weightAvoid           | Score for not placing a student with the listed disallowed student.                                                                                                         | Integer       | 0 - 2^64        |
 
-- Description:
-  - Label: **teamSize**
-    - The program uses these parameters in the absence of any project-specific team size.
-    - Headers used: 
-      - Min: minimum students on a team (parameter)
-      - Max: max students on a team (parameter)
-      - Points (weight)
+- The table below shows each constraint used in the program and the associated parameters and names of score for the corresponding constraint.
 
-
-  - Label: **GPA**
-    - Headers used: 
-      - Min: minimum GPA cutoff
-      - Points (weight)
-
-  - Label: **studentGPAThreshold**
-    - Headers used: 
-      - Max: maximum students with a low GPA per team
-      - Points (weight)
-
-  - Label: **ESLStudents**
-    - Headers used: 
-      - Max: maximum ESL students per team
-      - Points (weight)
-
-  - Label: **priorityStudent**
-    - Header used:
-      - Points (weight)
-
-  - Label: **firstChoice**
-    - Header used:
-      - Points: the program shall receive this reward when assigning a student to their first choice. The program shall receive a linearly-decreasing award for assignment of subsequent choices, down to zero for a non-chosen assignment.
-
-  - Label: **runTime**
-    - Program will run for no more than an hour if parameter left empty.
-    - Header used: 
-       - Max: expects an integer in minutes 
-
-
+| Constraint Name | Constraint Description                                                       | Parameters Used          | Score Name            |
+|-----------------|------------------------------------------------------------------------------|--------------------------|-----------------------|
+| teamSize        | Target team size for each team                                               | minTeamSize, maxTeamSize | weightTeamSize        |
+| minGPACutoff    | Global project minimum GPA cutoff                                            | studentGPAThreshold      | weightMaxGPAThreshold |
+| maxESLStudents  | Maximum ESL students allowed per team                                        |                          | weightMaxESL          |
+| studentPriority | Optional constraint - Flag to indicate student gets the first project choice |                          | weightPriorityStudent |
+| studentChoiceN* | Student's choice of projects                                                 |                          | weightFirstChoice     |
+| studentAvoidN*  | Optional constraint - other student this one cannot group with                  |                          | weightAvoid           |
 
 
 - Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
