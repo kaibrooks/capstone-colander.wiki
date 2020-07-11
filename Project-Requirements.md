@@ -128,7 +128,7 @@ _Shall:_
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
 | teamSize              | Target team size for each team                                                                                                                                              | Integer       | 1 - 2^64        |
 | lowGPAThreshold          | GPAs below this cutoff qualify as "low GPA"s                                                                                                                                           | Float         | 0.00 - 4.00     |
-| maxLowGPAStudents   | Maximum number of students allowed onto a project with a GPA below lowGPAThreshold                                                                                              | Integer       | 0 - 2^64        |
+| maxLowGPAStudents   | Maximum number of students allowed onto a project with a GPA below lowGPAThreshold                                                                                              | Integer       | 1 - 2^64        |
 | maxESLStudents        | Maximum ESL students allowed per team                                                                                                                                       | Integer       | 1 - 2^64        |
 | maxRunTime            | Maximum run time specified in minutes                                                                                                                                     | Integer       | 1 - 2^64        |
 | weightMaxLowGPAStudents | Score for having fewer students with a low GPA than maxLowGPAStudents                                                                                                | Integer       | 0 - 2^64        |
@@ -166,7 +166,7 @@ _Shall:_
 
 - Operate in two modes: 'Assignment' mode and 'Scoring mode'
   - In 'Assignment' mode, the program shall assign students to projects, as previously described.
-  - In 'Scoring' mode, the program shall score an assignment provided by the user, using the same mechanisms that the program uses to score its own solutions.
+  - In 'Scoring' mode, the program shall score an assignment provided by the user, using the same mechanisms that the program uses to score its own solutions. This mode shall also require the field **"assignment"** in the students.csv file.
 
 
 
