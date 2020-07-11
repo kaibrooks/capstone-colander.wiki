@@ -82,7 +82,7 @@ _Shall:_
 
    The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. The user shall not duplicate names of the labels present in this document, as the program reserves those names. This file contains column headers labeled **“studentID”** for a unique student number, **“studentGPA”** for a student’s GPA, and **“studentChoice1”** for indicating a student’s first choice of project. We describe these labels in detail below.
 
-| Field            | Description                        | Variable Type | Accepted Values |
+| Field Name            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
 | studentID       | A unique number representing an individual student                    | Integer       | 0 - 2^64 |
 | studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
@@ -110,7 +110,7 @@ _Shall:_
 
     This file contains a list of projects and their associated information, such as project number. The program requires a header for each column. The file contains a column header called **“projectID”** that lists a unique project number.
 
-| Field        | Description                            | Variable Type | Accepted Values |
+| Field Name        | Description                            | Variable Type | Accepted Values |
 |-------------|----------------------------------------|---------------|---------------|
 | projectID   | A unique number representing a specific project                       | Integer       | 1 - 2^64 |
 | minTeamSize | Minimum number of students for project | Integer       | 1 - 2^64 |
