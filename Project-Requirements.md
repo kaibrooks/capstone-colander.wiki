@@ -166,7 +166,7 @@ _Shall:_
 
 - Operate in two modes: 'Assignment' mode and 'Scoring mode'
   - In 'Assignment' mode, the program shall assign students to projects, as previously described.
-  - In 'Scoring' mode, the program shall score an assignment provided by the user, using the same mechanisms that the program uses to score its own solutions. This mode shall also require the field **"assignment"** in the students.csv file.
+  - In 'Scoring' mode, the program shall score an assignment provided by the user, using the same mechanisms that the program uses to score its own solutions. This mode shall also require the **"assignment"** field in the students.csv file.
 
 
 
