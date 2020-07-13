@@ -120,11 +120,14 @@ The Software Requirements Specification is organized as follows:
     - Project file is named _projects.csv_
     - User settings file is named _usersettings.csv_
     - Student assignment output file is named _assignment.csv_
-
-"Assignment" mode command with optional output flag: ./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
-
-"Scoring" mode command: ./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
-
+"Assignment" mode command with optional output flag:
+```
+./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
+```
+"Scoring" mode command:
+```
+./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
+```
   - Program output
       - The output file will contain all the fields found in the input student.csv file, with the addition of a new column that shows the projectID of 
         the project the student has been assigned to.
@@ -437,11 +440,11 @@ total\_score = individual\_score \* num\_students
 
 ### 5.2.3 Loading and Writing a CSV
 We use [Pandas](https://pandas.pydata.org/) to handle CSV files, and this reduces loading, writing, and exporting to three commands:
-
-- READ\_CSV file.csv
-- UPDATE newdata
-- TO\_CSV newfile.csv
-
+```
+READ\_CSV file.csv
+UPDATE newdata
+TO\_CSV newfile.csv
+```
 ### 5.2.4 Git Methodology
 
 We follow a master -> dev -> feature methodology.
@@ -472,9 +475,11 @@ The file contains all the required libraries for this program, one per line. Bot
 This file shall download any required libraries listed in &#39;requirements.txt&#39; above.
 
 Example:
+```
+requirements: requirements.txt.out
+requirements.txt.out: requirements.txt
+pip install -r requirements.txt | tee requirements.txt.out
+```
+***
 
-- requirements: requirements.txt.out
-- requirements.txt.out: requirements.txt
-  - pip install -r requirements.txt | tee requirements.txt.out
-
-[1](#sdfootnote1anc) Unproven, and beyond the scope of this project. Should someone prove this incorrect, this algorithm becomes effectively obsolete.
+###### _[1](#sdfootnote1anc) Unproven, and beyond the scope of this project. Should someone prove this incorrect, this algorithm becomes effectively obsolete._
