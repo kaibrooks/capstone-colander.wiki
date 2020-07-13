@@ -107,28 +107,28 @@ The Software Requirements Specification is organized as follows:
       - `-p` for the project file
         - Default: **io/projects.csv**
       - `-u` for the user settings file
-        - Default: **io/usersettings.csv**
+        - Default: **io/settings.csv**
       - `-o` for the output file name
         - Default: **io/assignment.csv**
       - `-a` for “Assignment” mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
-        usersettings.csv file. It outputs this score to assignment.csv
+        settings.csv file. It outputs this score to assignment.csv
       - `-c` for “Scoring” mode, which reads a pre-populated ‘assignment’ field in the students.csv file, and displays the score for the assignment 
         through the terminal.
-      - If the user does not specify which mode to run the program in (neither -a nor -c used), the program will run in ‘Assignment’ mode.
+      - If the user does not specify which mode to run the program in (neither `-a` nor `-c` used), the program will run in ‘Assignment’ mode.
       
   - Example:
     - Student file is named _students.csv_,
     - Project file is named _projects.csv_
-    - User settings file is named _usersettings.csv_  
+    - User settings file is named _settings.csv_  
     - Student assignment output file is named _assignment.csv_
 
 "Assignment" mode command with optional output flag:
 ```
-./capstone-colander -a -s students.csv -p projects.csv -u usersettings.csv -o myoutput.csv
+./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
 ```
 "Scoring" mode command:
 ```
-./capstone-colander -c -s students.csv -p projects.csv -u usersettings.csv
+./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
 ```
 "Default" run command (as described in [&#167;2.1](#'operations')):
 ```
