@@ -119,8 +119,9 @@ The Software Requirements Specification is organized as follows:
   - Example:
     - Student file is named _students.csv_,
     - Project file is named _projects.csv_
-    - User settings file is named _usersettings.csv_
+    - User settings file is named _usersettings.csv_  
     - Student assignment output file is named _assignment.csv_
+
 "Assignment" mode command with optional output flag:
 ```
 ./capstone-colander -a -s students.csv -p projects.csv -u usersettings.csv -o myoutput.csv
@@ -129,7 +130,7 @@ The Software Requirements Specification is organized as follows:
 ```
 ./capstone-colander -c -s students.csv -p projects.csv -u usersettings.csv
 ```
-"Default" run command (as described in [&#167;2.1](#'product-perspective')):
+"Default" run command (as described in [&#167;2.1](#'operations')):
 ```
 ./capstone-colander
 ```
