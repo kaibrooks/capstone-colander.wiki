@@ -110,11 +110,11 @@ The Software Requirements Specification is organized as follows:
         - Default: **io/settings.csv**
       - `-o` for the output file name
         - Default: **io/assignment.csv**
-      - `-a` for “Assignment” mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
+      - `-a` for 'Assignment' mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
         settings.csv file. It outputs this score to assignment.csv
-      - `-c` for “Scoring” mode, which reads a pre-populated ‘assignment’ field in the students.csv file, and displays the score for the assignment 
+      - `-c` for 'Scoring' mode, which reads a pre-populated "assignment" field in the students.csv file, and displays the score for the assignment 
         through the terminal.
-      - If the user does not specify which mode to run the program in (neither `-a` nor `-c` used), the program will run in ‘Assignment’ mode.
+      - If the user does not specify which mode to run the program in (neither `-a` nor `-c` used), the program will run in 'Assignment' mode.
       
   - Example:
     - Student file is named _students.csv_,
@@ -122,15 +122,15 @@ The Software Requirements Specification is organized as follows:
     - User settings file is named _settings.csv_  
     - Student assignment output file is named _assignment.csv_
 
-"Assignment" mode command with optional output flag:
+'Assignment' mode command with optional output flag:
 ```
 ./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
 ```
-"Scoring" mode command:
+'Scoring' mode command:
 ```
 ./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
 ```
-"Default" run command (as described in [&#167;2.1](#'operations')):
+'Default' run command (as described in [&#167;2.1](#'operations')):
 ```
 ./capstone-colander
 ```
@@ -181,7 +181,7 @@ The user shall run the included makefile to install the correct libraries and Py
   - The software completes its operation and notifies the user.
 
 - Scoring:
-  - The user supplies the required CSV file to be scored and selects the mode. The software then runs the CSV through an algorithm if mode ‘Assignment’ is selected before scoring or scores an existing CSV if mode ‘Scoring’ is selected.
+  - The user supplies the required CSV file to be scored and selects the mode. The software then runs the CSV through an algorithm if mode 'Assignment' is selected before scoring or scores an existing CSV if mode 'Scoring' is selected.
 
 ### 2.3 User characteristics
 
@@ -210,7 +210,7 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
 [![Top Level Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/toplevel.png)
 _Top Level Diagram_
 
-#### Internal Data Structures for CC App
+#### Internal Data Structures for Capstone-Colander
 
 - Imported CSV data will be stored in these structures.
 - Structures are meant to be generic and will be translated to specific Python data structures in the future.
@@ -256,7 +256,7 @@ _Main Program Diagram._
 
 #### Sample: students.csv
 [![Sample students.csv](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example1.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example1.png)
-In this sample, the &#39;assignment&#39; column exists and is blank. The program will put student group assignments in this column if it exists, or create this column if it doesn&#39;t. In &#39;scoring&#39; mode, the user shall fill out this column with the desired projects for scoring.
+In this sample, the &#39;assignment&#39; column exists and is blank. The program will put student group assignments in this column if it exists, or create this column if it doesn't. In 'Scoring' mode, the user shall fill out this column with the desired projects for scoring.
 
 [![Sample assignment.csv](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example2.png)
 This sample shows the example 'assignment.csv' file which shows that "assignment" column is filled with group assignments.
