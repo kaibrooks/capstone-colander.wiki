@@ -81,34 +81,9 @@ The Software Requirements Specification is organized as follows:
 - This system shall run on macOS 10.5.15
 
 #### User interfaces
-
-- The user must provide three CSV files as inputs into the program. The CSV names are user-customizable using alphanumeric characters, but must contain certain fields with identical headers that are mentioned below. Additional columns/fields are permitted, but will not be used in the optimization algorithm to determine assignments. The user shall not use any of these variable names elsewhere.
-  - Student csv:
-    - Student CSV file containing a list of students and their associated information. Each line would contain the following for each student with the matching header name:
-    - A unique student identifier. Header: **studentID**
-    - Their GPA. Header: **studentGPA**
-    - An English as a second language (ESL) speaker flag. Header: **studentESL**
-    - Their project preferences, 1 through n. Header: **studentChoice1** , **studentChoice2** , … **studentChoiceN**
-    - A flag prioritizing this student&#39;s first project choice. Header: **studentPriority**
-    - Any disallowances for that student. Multiple student entries permitted. Header: **studentAvoid1** , **studentAvoid2** , … **studentAvoidN**
-  - Project csv:
-    - Project CSV file: containing a list of capstone projects and their associated information. Each line would contain the following for 1each project with the matching header name:
-      - Project Identifier. Header: **projectID**
-      - Minimum number of students for each project. Optional Header: **minTeamSize**
-      - Maximum number of students for each project. Optional Header: **maxTeamSize**
-  - Settings csv:
-    - Settings CSV file contains user-customizable settings as well as the weights of various parameters and constraints related to the scoring algorithm. Each line would contain the following for each setting with the matching header name:
-      - Target team size for each team. Header: **teamSize**
-      - Points awarded for assigning a number of students within the project range. Header: **weightTeamSize**
-      - Points awarded for giving each student their first choice. Header: **weightFirstChoice**
-      - Points awarded for having more than n students with a low GPA per project. Header: **weightMaxGPAThreshold**
-      - Points awarded for having more than n ESL students per project. Header: **weightMaxESL**
-      - Run-time of program. Header: **maxRuntime**
-      - Global minimum project GPA threshold. Header: **GPA**
-      - Maximum number of students allowed onto a project with a GPA below the threshold. Header: **studentGPAThreshold**
-      - Maximum number of ESL students per project. Header: **maxESLStudents**
-
-  - An example of the student csv file can be found in the appendix
+- The program’s user interfaces that list the files required by the user to operate either Assignment or scoring mode are listed in the current version 
+  of Requirements uploaded on the project Wiki.
+  - An example of the students.csv file can be found in the appendix
 
 #### Software interfaces
 
@@ -122,28 +97,35 @@ The Software Requirements Specification is organized as follows:
   - For ease of deployment, the user may clone / download this software with a compatible browser with internet access. However, internet access is not specifically required, so long as the system running the software contains the required packages, interpreter, programs, and operating system previously described.
 
 #### Operations
-
   - Running the program
-    - Invoke the program from the command line by running the shell script, _capstone-colander,_ using the following arguments:
+    - Invoke the program from the terminal by running the shell script, _capstone-colander_, using the arguments below. If the user omits the file name 
+      flags below, the program will use the default names:
       - -s for the student file
+        - Default: **io/students.csv**
       - -p for the project file
+        - Default: **io/projects.csv**
       - -u for the user settings file
-      - -a for &quot;assign&quot; mode, which assigns students from the student with the projects in the project file
-      - -c for &quot;score&quot; mode, which takes the output file from assign mode and displays a score through the terminal.
+        - Default: **io/usersettings.csv**
       - -o for the output file name
+        - Default: **io/assignment.csv**
+      - -a for “Assignment” mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
+        usersettings.csv file. It outputs this score to assignment.csv
+      - -c for “Scoring” mode, which reads a pre-populated ‘assignment’ field in the students.csv file, and displays the score for the assignment 
+        through the terminal.
+      
   - Example:
-    - Student file is named _studentfile.csv_,
-    - Project file is named _projectfile.csv_
-    - User settings file is named _settingsfile.csv_
-    - Student assignment output file is named new\__studentfile.csv_
+    - Student file is named _students.csv_,
+    - Project file is named _projects.csv_
+    - User settings file is named _usersettings.csv_
+    - Student assignment output file is named _assignment.csv_
 
-&quot;Assign&quot; mode command with optional output flag: ./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
+"Assignment" mode command with optional output flag: ./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
 
-&quot;Score&quot; mode command: ./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
+"Scoring" mode command: ./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
 
   - Program output
-
-      - The output file will contain all the fields found in the input student.csv file, with the addition of a new column that shows the projectID of the project the student has been assigned to.
+      - The output file will contain all the fields found in the input student.csv file, with the addition of a new column that shows the projectID of 
+        the project the student has been assigned to.
       - The program will print to the terminal the score for a selected CSV file.
       - If no solution is found, the program&#39;s terminal will display an error to the user.
       - If required data in one of the provided CSV files is invalid or missing, the program will terminate, and the terminal will display the error.
@@ -187,7 +169,7 @@ The user shall run the included makefile to install the correct libraries and Py
   - The software completes its operation and notifies the user.
 
 - Scoring:
-  - The user supplies the required CSV file to be scored and selects the mode. The software then runs the CSV through an algorithm if mode 1 is selected before scoring or scores an existing CSV if mode 2 is selected.
+  - The user supplies the required CSV file to be scored and selects the mode. The software then runs the CSV through an algorithm if mode ‘Assignment’ is selected before scoring or scores an existing CSV if mode ‘Scoring’ is selected.
 
 ### 2.3 User characteristics
 
@@ -201,17 +183,20 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
   - The software assumes the following:
     - The number of students the user provides is fewer than 2^64.
     - The number of projects the user provides is fewer than 2^64.
-      - In practice, 300 students and 120 projects represents the limits of the program&#39;s intended use, though the developers do not constrain this number.
-    - The user can set any desired run-time, though we calibrate the software&#39;s internal algorithm to try converging on a result within one hour, so performance outside this limit is outside the scope of testing. This timing is hardware-dependent, but we will time it on similar hardware to the Sponsor&#39;s own.
-      - The program shall stop execution at the next available stopping point after it reaches the run-time cutoff. This might involve waiting for a loop to finish before terminating, for example.
+      - The developers intend this program to assign fewer than 300 students to fewer than 120 projects, though it has the capacity to handle up to the 
+        aforementioned limits. Assignments outside of this range may not perform optimally.
+    - The user can set any desired run-time, though we calibrate the software&#39;s internal algorithm to try converging on a result within one hour, 
+      so performance outside this limit is outside the scope of testing. This timing is hardware-dependent, but we will time it on similar hardware to 
+      the Sponsor&#39;s own.
+      - The program shall stop execution at the next available stopping point after it reaches the run-time cutoff. This might involve waiting for a 
+        loop to finish before terminating, for example.
 - Dependencies
   - Python 3.8
 
 ## 3. Specific requirements
 
-![](RackMultipart20200712-4-1jnipmw_html_cfa03496f73b863b.png)
-
-_User Diagram._
+[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/toplevel.png)
+_Top Level Diagram_
 
 #### Internal Data Structures for CC App
 
@@ -246,21 +231,19 @@ Note:
 - Extra columns may be added by users, these will be returned in the csv output.
 
 **assignedProject Data**
-
 - pid
 
 **assignedStudent Data**
-
 - sid
 - choiceN, int, (the student&#39;s choice rank for this project 1,2,3, etc.)
 
-![](RackMultipart20200712-4-1jnipmw_html_3df35e1f3185f1cc.png)
-
+[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/uml.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/uml.png)
 _Main Program Diagram._
 
 ## 5. Appendixes
 
-#### Sample: students.csv ![](RackMultipart20200712-4-1jnipmw_html_73cd4268fcec95b0.png)
+#### Sample: students.csv
+[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example1.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example1.png)
 
 In this sample, the &#39;assignment&#39; column exists and is blank. The program will put student group assignments in this column if it exists, or create this column if it doesn&#39;t. In &#39;scoring&#39; mode, the user shall fill out this column with the desired projects for scoring.
 
@@ -280,13 +263,11 @@ Genetic algorithms work in these stages:
 4. Repeat until some set limit (generations, time, etc.)
 
 We will explore each of those stages in detail, but first, it&#39;s essential to know what the algorithm produces. Let&#39;s look at how this works in biology, then link it back to computer science. I&#39;m going to make some gross simplifications here, so Biologists may want to avert their oculus uterque:
-
 - In nature, we have a population of animals
 - Each population has many members — many individual animals)
 - Each animal has a chromosome (DNA), which determines its features.
 
 Axioms:
-
 - Animals with &#39;better&#39; DNA succeed in life more than ones with &#39;worse&#39; DNA
 - The animals with the &#39;better&#39; DNA breed a new generation of members with &#39;better&#39; DNA
 - Over time, the population&#39;s DNA improves, and the animals succeed more each generation
@@ -312,18 +293,12 @@ For our encoding scheme, let&#39;s assume that each value represents a project n
 | 1 | 7 | 6 | 7 | 11 | … |
 
 In this example, the &#39;solution&#39; this chromosome proposed was:
-
-Assign Student 1 to Project 1
-
-Assign Student 2 to Project 7
-
-Assign Student 3 to Project 6
-
-Assign Student 4 to Project 7
-
-Assign Student 5 to Project 3
-
-…and so on
+- Assign Student 1 to Project 1
+- Assign Student 2 to Project 7
+- Assign Student 3 to Project 6
+- Assign Student 4 to Project 7
+- Assign Student 5 to Project 3
+- …and so on
 
 Let&#39;s emphasize the fact that this is an arbitrary encoding method. We could easily use a different approach or a different data type. For instance, if we used binary instead of decimal, we would encode each &#39;student&#39; as a 4-bit representation).
 
@@ -354,30 +329,20 @@ In our case, we want to reward the algorithm for giving students their first pic
 | Student 3 | 6 | 4 | 11 | 2 | 1 |
 
 Chromosome 1 assigned (from the previous table):
-
-Student 1 to Project 1
-
-Student 2 to Project 7
-
-Student 3 to Project 6
+- Student 1 to Project 1
+- Student 2 to Project 7
+- Student 3 to Project 6
 
 Let&#39;s assume a reward of 100 points for Choice 1, 80 for Choice 2, 60 for Choice 3, etc. Here are the scores for the first three students of Chromosome 1:
-
-Project 1 is Student 1&#39;s second choice: 80 points
-
-Project 7 is Student 2&#39;s first choice: 100 points
-
-Project 6 is Student 3&#39;s first choice: 100 points
-
-Total: 280 points
+- Project 1 is Student 1&#39;s second choice: 80 points
+- Project 7 is Student 2&#39;s first choice: 100 points
+- Project 6 is Student 3&#39;s first choice: 100 points
+- Total: 280 points
 
 Using this same method, we calculate that
-
-Chromosome 1 receives (80 + 100 + 100) = 280 points
-
-Chromosome 2 receives (20 + 80 + 80) = 180 points
-
-Chromosome 3 receives (100 + 60 + 80) = 240 points
+- Chromosome 1 receives (80 + 100 + 100) = 280 points
+- Chromosome 2 receives (20 + 80 + 80) = 180 points
+- Chromosome 3 receives (100 + 60 + 80) = 240 points
 
 In reality, each chromosome would have a placement for each student. A population has 100 or more chromosomes, so we write some scoring function to perform this calculation for us, and return that value to the algorithm.
 
@@ -395,34 +360,24 @@ Now that we have the highest scoring members, it&#39;s time to recombine them to
 
 Genetic algorithms employ a few different methods to combine chromosomes, but for this example, let&#39;s use a &#39;one-point method.&#39; In this method, the chromosomes split at a random point, and recombine together, half of one, half of the other. Here&#39;s an example, breaking after the first data point:
 
-| Parent Chromosome | Data Point 1
- | Data Point 2 | Data Point 3 | Data Point 4 | Data Point 5 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 7 | 6 | 7 | 11 |
-| 3 | 3 | 11 | 4 | 7 | 4 |
-| New | 3 | 11 | 4 | 7 | 4 |
+| Parent Chromosome | Data Point 1 | Data Point 2 | Data Point 3 | Data Point 3 | Data Point 4 |
+|-------------------|--------------|--------------|--------------|--------------|--------------|
+| 1                 | 1            | 7            | 6            | 7            | 11           |
+| 3                 | 3            | 11           | 4            | 7            | 4            |
+| New               | 3            | 11           | 4            | 7            | 4            |
 
 Decoding this example, the &#39;solution&#39; the new chromosome proposes is:
-
-Assign Student 1 to Project 1
-
-Assign Student 2 to Project 7
-
-Assign Student 3 to Project 4
-
-Assign Student 4 to Project 7
-
-Assign Student 5 to Project 4
+- Assign Student 1 to Project 1
+- Assign Student 2 to Project 7
+- Assign Student 3 to Project 4
+- Assign Student 4 to Project 7
+- Assign Student 5 to Project 4
 
 Scoring this new example gives us
-
-Project 3 is Student 1&#39;s first choice: 100 points
-
-Project 7 is Student 2&#39;s first choice: 100 points
-
-Project 6 is Student 3&#39;s first choice: 100 points
-
-Total: 300 points
+- Project 3 is Student 1&#39;s first choice: 100 points
+- Project 7 is Student 2&#39;s first choice: 100 points
+- Project 6 is Student 3&#39;s first choice: 100 points
+- Total: 300 points
 
 In this entirely coincidental and not-at-all planned example, this new member has a much better score than the previous members. Parents recombine chromosomes this way, repeatedly until the population reaches the original points again (that is, if the population started with 100 members, it will always &#39;breed back up&#39; to that number).
 
@@ -440,13 +395,10 @@ Because selection and breeding are somewhat random, it&#39;s entirely possible (
 
 #### State Space Complexity
 
-Let n be the number of students
+- Let n be the number of students
+- Let m be the number of possible projects
 
-Let m be the number of possible projects
-
-The state space complexity for this problem is of a factorial nature, classified as NP-complete. As such, direct computation of a usefully-sized input is impossible
-# 1
- in any practical amount of time. As such, we must create an algorithm that employs search heuristic methodology.
+The state space complexity for this problem is of a factorial nature, classified as NP-complete. As such, direct computation of a usefully-sized input is impossible (see footnote 1) in any practical amount of time. As such, we must create an algorithm that employs search heuristic methodology.
 
 For the primary algorithm, we use a genetic algorithm. Our problem is of the class of combinatorial optimization problems, and we elect to use a genetic algorithm for its use in similar problems of this class and complexity.
 
@@ -454,13 +406,10 @@ For the primary algorithm, we use a genetic algorithm. Our problem is of the cla
 
 #### Equation for calculating an individual student score:
 
-LET num\_projects = the total number of possible projects
-
-LET p\_max = the number of points awarded for a &quot;first pick&quot;
-
-LET assignment\_choice = the assignment choice (eg, second choice, i = 2)
-
-individual\_score = p\_max - (p\_max / num\_projects)\*(assignment\_choice - 1)
+- LET num\_projects = the total number of possible projects
+- LET p\_max = the number of points awarded for a &quot;first pick&quot;
+- LET assignment\_choice = the assignment choice (eg, second choice, i = 2)
+- individual\_score = p\_max - (p\_max / num\_projects)\*(assignment\_choice - 1)
 
 Ex: 5 projects, 100 points, getting first pick:
 
@@ -485,18 +434,15 @@ To find the total score for the solution, multiply by the number of students:
 total\_score = individual\_score \* num\_students
 
 ### Loading and Writing a CSV
-
 We use [Pandas](https://pandas.pydata.org/) to handle CSV files, and this reduces loading, writing, and exporting to three commands:
 
-READ\_CSV file.csv
-
-UPDATE newdata
-
-TO\_CSV newfile.csv
+- READ\_CSV file.csv
+- UPDATE newdata
+- TO\_CSV newfile.csv
 
 ### Git Methodology
 
-We follow a master -\&gt; dev -\&gt; feature methodology.
+We follow a master -> dev -> feature methodology.
 
 Feature branches are untested, where code-in-progress exists. Developers shall commit new code to a feature branch and submit pull requests when moving code between branches.
 
@@ -522,10 +468,8 @@ This file shall download any required libraries listed in &#39;requirements.txt&
 
 Example:
 
-requirements: requirements.txt.out
-
-requirements.txt.out: requirements.txt
-
-pip install -r requirements.txt | tee requirements.txt.out
+- requirements: requirements.txt.out
+- requirements.txt.out: requirements.txt
+  - pip install -r requirements.txt | tee requirements.txt.out
 
 [1](#sdfootnote1anc) Unproven, and beyond the scope of this project. Should someone prove this incorrect, this algorithm becomes effectively obsolete.
