@@ -60,17 +60,17 @@ The Software Requirements Specification is organized as follows:
 3. Specific requirements  
 4. Appendix   
 5. Internal Specification  
-   5.1. Genetic Algorithm Background  
-       5.1.1. The steps to a genetic algorithm
-   5.2. Pseudo-Coded and Solution Analysis
-       5.2.1. State Space Complexity
-       5.2.2. Scoring a Solution
-       5.2.3. Loading and Writing a CSV
-       5.2.4. Git Methodology
-       5.2.5. Unit Testing
-       5.2.6. Integration Testing
-       5.2.7. Requirements.txt
-       5.2.8. Makefile
+    5.1. Genetic Algorithm Background  
+        5.1.1. The steps to a genetic algorithm  
+    5.2. Pseudo-Coded and Solution Analysis  
+        5.2.1. State Space Complexity  
+        5.2.2. Scoring a Solution  
+        5.2.3. Loading and Writing a CSV  
+        5.2.4. Git Methodology  
+        5.2.5. Unit Testing  
+        5.2.6. Integration Testing  
+        5.2.7. Requirements.txt  
+        5.2.8. Makefile  
 ## 2. Overall description
 
 ### 2.1 Product perspective
@@ -197,7 +197,7 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
 
 ## 3. Specific requirements
 
-[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/toplevel.png)
+[![Top Level Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/toplevel.png)
 _Top Level Diagram_
 
 #### Internal Data Structures for CC App
@@ -451,6 +451,9 @@ Feature branches are untested, where code-in-progress exists. Developers shall c
 The Dev branch is where code that passed unit testing exists.
 
 The Master branch is where code that passed unit testing and integration testing exists.
+
+[![Git Workflow Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/git.png)
+_Git Workflow Diagram_
 
 #### 5.2.5 Unit Testing
 
