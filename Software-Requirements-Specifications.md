@@ -100,19 +100,19 @@ The Software Requirements Specification is organized as follows:
 
 #### Operations
   - Running the program
-    - Invoke the program from the terminal by running the shell script, _capstone-colander_, using the arguments below. If the user omits the file name 
+    - Invoke the program from the terminal by running the shell script, `capstone-colander`, using the arguments below. If the user omits the file name 
       flags below, the program will use the default names:
-      - -s for the student file
+      - `-s` for the student file
         - Default: **io/students.csv**
-      - -p for the project file
+      - `-p` for the project file
         - Default: **io/projects.csv**
-      - -u for the user settings file
+      - `-u` for the user settings file
         - Default: **io/usersettings.csv**
-      - -o for the output file name
+      - `-o` for the output file name
         - Default: **io/assignment.csv**
-      - -a for “Assignment” mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
+      - `-a` for “Assignment” mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
         usersettings.csv file. It outputs this score to assignment.csv
-      - -c for “Scoring” mode, which reads a pre-populated ‘assignment’ field in the students.csv file, and displays the score for the assignment 
+      - `-c` for “Scoring” mode, which reads a pre-populated ‘assignment’ field in the students.csv file, and displays the score for the assignment 
         through the terminal.
       
   - Example:
@@ -122,12 +122,17 @@ The Software Requirements Specification is organized as follows:
     - Student assignment output file is named _assignment.csv_
 "Assignment" mode command with optional output flag:
 ```
-./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
+./capstone-colander -a -s students.csv -p projects.csv -u usersettings.csv -o myoutput.csv
 ```
 "Scoring" mode command:
 ```
-./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
+./capstone-colander -c -s students.csv -p projects.csv -u usersettings.csv
 ```
+"Default" run command (as described in [&#167;2.1](#'product-perspective')):
+```
+./capstone-colander
+```
+
   - Program output
       - The output file will contain all the fields found in the input student.csv file, with the addition of a new column that shows the projectID of 
         the project the student has been assigned to.
