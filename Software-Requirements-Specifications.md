@@ -50,25 +50,27 @@ The Software Requirements Specification is organized as follows:
     1.5. Overview  
 2. Overall description  
     2.1. Product perspective  
-      2.1.1. System interfaces  
-      2.1.2. User interfaces  
-     2.1.3. Software interfaces  
-     2.1.4. Operations  
+       2.1.1. System interfaces  
+       2.1.2. User interfaces  
+       2.1.3. Software interfaces  
+       2.1.4. Operations  
    2.2. Product functions  
    2.3. User characteristics  
    2.4. Constraints, Assumptions and Dependencies  
 3. Specific requirements  
-4. Pseudo-Code and Solution Analysis  
-   4.1. State Space Complexity  
-   4.2. Scoring a Solution  
-   4.3. Loading and Writing a CSV  
-   4.4. Checking the validity of the Score  
-5. Appendix  
-6. Index  
-7. Internal Specification  
-   7.1. Genetic Algorithm Background  
-   7.2. The steps to a genetic algorithm  
-
+4. Appendix   
+5. Internal Specification  
+   5.1. Genetic Algorithm Background  
+       5.1.1. The steps to a genetic algorithm
+   5.2. Pseudo-Coded and Solution Analysis
+       5.2.1. State Space Complexity
+       5.2.2. Scoring a Solution
+       5.2.3. Loading and Writing a CSV
+       5.2.4. Git Methodology
+       5.2.5. Unit Testing
+       5.2.6. Integration Testing
+       5.2.7. Requirements.txt
+       5.2.8. Makefile
 ## 2. Overall description
 
 ### 2.1 Product perspective
@@ -240,18 +242,18 @@ Note:
 [![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/uml.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/uml.png)
 _Main Program Diagram._
 
-## 5. Appendixes
+## 4. Appendixes
 
 #### Sample: students.csv
 [![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example1.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example1.png)
-
 In this sample, the &#39;assignment&#39; column exists and is blank. The program will put student group assignments in this column if it exists, or create this column if it doesn&#39;t. In &#39;scoring&#39; mode, the user shall fill out this column with the desired projects for scoring.
 
-## 6. Index
+[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example2.png)
+This sample shows the example 'assignment.csv' file which shows that "assignment" column is filled with group assignments.
 
-## 7. Internal Specification
+## 5. Internal Specification
 
-### 7.1 Genetic Algorithm Background
+### 5.1 Genetic Algorithm Background
 
 A genetic algorithm is a type of algorithm that morphs its strategy over time to seek an optimal solution. It&#39;s called a genetic algorithm because it emulates the way organisms in nature recombine DNA during breeding, resulting in offspring better fit for their environment. As in life, genetic algorithms recombine their solution strategies, with the better members &#39;DNA&#39; carrying forward to future generations. Optimally, each generation performs slightly better than the previous, and over thousands of generations, the algorithm converges on a solution.
 
@@ -306,7 +308,7 @@ The encoding method is just so we, the developers, can make sense of the type of
 
 A chromosome is an output from the genetic algorithm. We often use the term chromosome and solution interchangeably, though, on a more technical level, a chromosome is an output, a solution is an interpretation of a chromosome into a useful result (in this case, project assignments).
 
-### 7.2 The steps to a genetic algorithm
+### 5.1.1 The steps to a genetic algorithm
 
 #### 1) Attempt a solution to a problem and receive a score
 
@@ -391,9 +393,9 @@ In the end, we present the best chromosome of the best member of the last genera
 
 Because selection and breeding are somewhat random, it&#39;s entirely possible (and expected) that many new members won&#39;t improve on the previous generation. That&#39;s okay because we have a large population and repeat the scoring, selection, and breeding process thousands of times. Not all members turn out to have useful chromosomes, but those with useful chromosomes get selected and slowly inch the overall population toward better and better solutions. As in nature, evolution doesn&#39;t happen with drastic changes from generation to generation; it involves tiny improvements over hundreds or thousands of generations that result in considerable improvements over time.
 
-### Pseudo-Code and Solution Analysis
+### 5.2 Pseudo-Code and Solution Analysis
 
-#### State Space Complexity
+#### 5.2.1 State Space Complexity
 
 - Let n be the number of students
 - Let m be the number of possible projects
@@ -402,7 +404,7 @@ The state space complexity for this problem is of a factorial nature, classified
 
 For the primary algorithm, we use a genetic algorithm. Our problem is of the class of combinatorial optimization problems, and we elect to use a genetic algorithm for its use in similar problems of this class and complexity.
 
-### Scoring a Solution
+### 5.2.2 Scoring a Solution
 
 #### Equation for calculating an individual student score:
 
@@ -433,14 +435,14 @@ To find the total score for the solution, multiply by the number of students:
 
 total\_score = individual\_score \* num\_students
 
-### Loading and Writing a CSV
+### 5.2.3 Loading and Writing a CSV
 We use [Pandas](https://pandas.pydata.org/) to handle CSV files, and this reduces loading, writing, and exporting to three commands:
 
 - READ\_CSV file.csv
 - UPDATE newdata
 - TO\_CSV newfile.csv
 
-### Git Methodology
+### 5.2.4 Git Methodology
 
 We follow a master -> dev -> feature methodology.
 
@@ -450,19 +452,19 @@ The Dev branch is where code that passed unit testing exists.
 
 The Master branch is where code that passed unit testing and integration testing exists.
 
-#### Unit Testing
+#### 5.2.5 Unit Testing
 
 Code shall go through unit testing before merging to dev. Each Python script includes its own unit test, test\_[filename].py (with the exception of standard libraries). We reference these unit tests in test documentation. Before merging to dev, the associated branch shall pass all unit tests.
 
-#### Integration Testing
+#### 5.2.6 Integration Testing
 
 Code shall go through integration testing before merging to master. The nature of these integration tests depend on which files exist in master at the time of the pull request. These integration tests and their results shall be detailed in the test plan and confirmed prior to approving the merge request. One other user must approve pull requests; that user is responsible for validating the performed tests.
 
-#### Requirements.txt
+#### 5.2.7 Requirements.txt
 
 The file contains all the required libraries for this program, one per line. Both the makefile and Docker read this file to create the development and running environment required. Developers shall add new libraries to it as needed throughout the project.
 
-#### Makefile
+#### 5.2.8 Makefile
 
 This file shall download any required libraries listed in &#39;requirements.txt&#39; above.
 
