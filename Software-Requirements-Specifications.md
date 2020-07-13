@@ -239,16 +239,16 @@ Note:
 - sid
 - choiceN, int, (the student&#39;s choice rank for this project 1,2,3, etc.)
 
-[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/uml.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/uml.png)
+[![Main Program Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/uml.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/uml.png)
 _Main Program Diagram._
 
 ## 4. Appendixes
 
 #### Sample: students.csv
-[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example1.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example1.png)
+[![Sample students.csv](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example1.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example1.png)
 In this sample, the &#39;assignment&#39; column exists and is blank. The program will put student group assignments in this column if it exists, or create this column if it doesn&#39;t. In &#39;scoring&#39; mode, the user shall fill out this column with the desired projects for scoring.
 
-[![Foo](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example2.png)
+[![Sample assignment.csv](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/example2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/example2.png)
 This sample shows the example 'assignment.csv' file which shows that "assignment" column is filled with group assignments.
 
 ## 5. Internal Specification
@@ -452,7 +452,7 @@ The Dev branch is where code that passed unit testing exists.
 
 The Master branch is where code that passed unit testing and integration testing exists.
 
-[![Git Workflow Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/git.png)
+[![Git Workflow Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/git.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/git.png)
 _Git Workflow Diagram_
 
 #### 5.2.5 Unit Testing
