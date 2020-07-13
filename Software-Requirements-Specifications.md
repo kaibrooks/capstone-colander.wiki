@@ -114,6 +114,7 @@ The Software Requirements Specification is organized as follows:
         usersettings.csv file. It outputs this score to assignment.csv
       - `-c` for “Scoring” mode, which reads a pre-populated ‘assignment’ field in the students.csv file, and displays the score for the assignment 
         through the terminal.
+      - If the user does not specify which mode to run the program in (neither -a nor -c used), the program will run in ‘Assignment’ mode.
       
   - Example:
     - Student file is named _students.csv_,
