@@ -148,19 +148,19 @@ The user shall run the included makefile to install the correct libraries and Py
 
 ### 2.2 Product functions
 
-- The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, when running in 'Assignment Mode using the -a flag, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
-- The user can also choose an existing CSV file that already contains capstone team assignments by using the -c flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
+- The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, when running in 'Assignment Mode using the `-a` flag, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
+- The user can also choose an existing CSV file that already contains capstone team assignments by using the `-c` flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
 
-- The user is be able to do the following:
+- The user is able to do the following:
   - Run the makefile and install any external dependencies (such as pip)
-  - Run the program using the command in &#39;Operation&#39;, supplying the necessary CSV&#39;s, with all their required data
-  - Adjust user-defined parameters through the settings csv file
-- The program should be able to perform the following functions in 'Assignment' mode:
+  - Run the program using the command in &#39;Operation&#39;, supplying the necessary CSVs, with all their required data
+  - Adjust user-defined parameters through the settings.csv file
+- The program is able to perform the following functions in 'Assignment' mode:
   - Assign every student to a capstone project using a genetic algorithm
   - Calculate and output a score representing the quality of the solution
   - Output the best assignment solution to the user selected output file (or a default filename if none selected)
   - Obey the max run time
-- The program should be able to perform the following functions in 'Scoring' mode::
+- The program is able to perform the following functions in 'Scoring' mode:
   - Calculate and output a score representing the quality of the solution 
 
 - Output csv:
@@ -193,6 +193,9 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
 
 [![Top Level Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/toplevel.png)
 _Top Level Diagram_
+
+[![flow chart](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart.png)
+_Top Level Diagram - detailed_
 
 #### Internal Data Structures for Capstone-Colander
 
