@@ -34,7 +34,7 @@ _Comma Separated Values. A spreadsheet-like file format which the software uses 
 
 ### 1.4 References
 
-[IEEE Recommended Practice for Software Requirements Specifications. Accessed 2020-07-01. Published by IEEE](http://www.cse.msu.edu/~cse870/IEEEXplore-SRS-template.pdf)
+[IEEE Recommended Practice for Software Requirements Specifications. Accessed 2020-07-01. Published by IEEE.](http://www.cse.msu.edu/~cse870/IEEEXplore-SRS-template.pdf)
 
 ### 1.5 Overview
 
@@ -56,7 +56,7 @@ The Software Requirements Specification is organized as follows:
        2.1.4. Operations  
    2.2. Product functions  
    2.3. User characteristics  
-   2.4. Constraints, Assumptions and Dependencies  
+   2.4. Constraints and Assumptions
 3. Specific requirements  
 4. Appendix   
 5. Internal Specification  
@@ -82,7 +82,7 @@ The Software Requirements Specification is organized as follows:
 - An example of code for this file listed in the appendix.
 
 #### User interfaces
-- The current version of the Requirements (available on the project wiki) describes the files required by the program to operate in either assignment or scoring mode.
+- The current version of the Requirements document (available on the project wiki) describes the files required by the program to operate in either assignment or scoring mode.
   - An example of the students.csv file can be found in the appendix
 
 #### Software interfaces
@@ -110,10 +110,10 @@ The Software Requirements Specification is organized as follows:
         - Default: **io/assignment.csv**
       - `-a` for 'Assignment' mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
         settings.csv file. It outputs this score to assignment.csv
-      - `-c` for 'Scoring' mode, which reads a pre-populated "assignment" field in the students.csv file, and displays the score for the assignment 
+      - `-c` for 'Scoring' mode, which reads a pre-populated "assignment" field in the students csv file, and displays the score for the assignment 
         through the terminal.
       - If the user does not specify which mode to run the program in (neither `-a` nor `-c` used), the program will run in 'Assignment' mode.
-      - If the user specifies both modes when running the program (both `-a` and `-c` used) be it intentionally or unintentionally, the program will run in 'Assignment' mode.
+      - If the user specifies both modes when running the program (both `-a` and `-c` used), the program will run in 'Assignment' mode.
       
   - Example:
     - Student file is named _students.csv_,
@@ -121,7 +121,7 @@ The Software Requirements Specification is organized as follows:
     - User settings file is named _settings.csv_  
     - Student assignment output file is named _assignment.csv_
 
-'Assignment' mode command with optional output flag:
+'Assignment' mode command:
 ```
 ./capstone-colander -a -s students.csv -p projects.csv -u settings.csv -o myoutput.csv
 ```
@@ -146,7 +146,7 @@ The Software Requirements Specification is organized as follows:
 
 The user shall run the included makefile to install the correct libraries and Python interpreter that the software requires.
 
-2.2 Product functions
+### 2.2 Product functions
 
 - The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, when running in 'Assignment Mode using the -a flag, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
 - The user can also choose an existing CSV file that already contains capstone team assignments by using the -c flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
@@ -175,7 +175,7 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
 ### 2.4 Constraints and Assumptions
 
 - Constraints
-  - The program is open source and uses the GPL 3.0 license. The program is developed for individual use on personal workstations and intended for academic use. The developers have not tested the software in a commercial setting, or any other environment outside the scope of this project&#39;s intended use.
+  - The program is open source and uses the GPL 3.0 license. The program is developed for individual use on personal workstations and intended for academic use. The developers have not tested the software in a commercial setting, nor any other environment outside the scope of this project&#39;s intended use.
 - Assumptions
   - The software assumes the following:
     - The number of students the user provides is fewer than 2^64.
