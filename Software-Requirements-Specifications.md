@@ -157,11 +157,11 @@ The user shall run the included makefile to install the correct libraries and Py
   - Adjust user-defined parameters through the settings csv file
 - The program should be able to perform the following functions in 'Assignment' mode:
   - Assign every student to a capstone project using a genetic algorithm
-  - Calculate and output a score representing the quality of the solution for each capstone assignment
+  - Calculate and output a score representing the quality of the solution
   - Output the best assignment solution to the user selected output file (or a default filename if none selected)
   - Obey the max run time
 - The program should be able to perform the following functions in 'Scoring' mode::
-  - Calculate and output a score representing the quality of the solution for each capstone assignment
+  - Calculate and output a score representing the quality of the solution 
 
 - Output csv:
   - Output CSV file contains the information from the Student csv appended with the students&#39; project assignments, either in a new or existing column with a header labeled **assignment**. The results include the assignment of capstone projects to students.
