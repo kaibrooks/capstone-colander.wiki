@@ -194,13 +194,6 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
 [![Top Level Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/toplevel.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/toplevel.png)
 _Top Level Diagram_
 
-[![flow chart](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart.png)
-_Top Level Diagram - CSV handler_
-
-[![flow chart2](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart2.png)
-_Top Level Diagram - System level_
-
-
 #### Internal Data Structures for Capstone-Colander
 
 - Imported CSV data will be stored in these structures.
@@ -443,34 +436,43 @@ READ\_CSV file.csv
 UPDATE newdata
 TO\_CSV newfile.csv
 ```
+
+Diagrams below show the process of the program
+
+[![flow chart](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart.png)
+_Top Level Diagram - CSV handler_
+
+[![flow chart2](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart2.png)
+_Top Level Diagram - System level_
+
 ### 5.2.4 Git Methodology
 
 We follow a master -> dev -> feature methodology.
 
 Feature branches are untested, where code-in-progress exists. Developers shall commit new code to a feature branch and submit pull requests when moving code between branches.
 
-The Dev branch is where code that passed unit testing exists.
+The Dev branch is where code that passed testing exists.
 
-The Master branch is where code that passed unit testing and integration testing exists.
+The Master branch is where code that passed integration testing exists.
 
 [![Git Workflow Diagram](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/git.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/git.png)
 _Git Workflow Diagram_
 
-#### 5.2.5 Unit Testing
+#### 5.2.5 Branch Testing Protocols
 
 Code shall go through unit testing before merging to dev. Each Python script includes its own unit test, test\_[filename].py (with the exception of standard libraries). We reference these unit tests in test documentation. Before merging to dev, the associated branch shall pass all unit tests.
 
-#### 5.2.6 Integration Testing
+#### 5.2.6 Integration Checks
 
-Code shall go through integration testing before merging to master. The nature of these integration tests depend on which files exist in master at the time of the pull request. These integration tests and their results shall be detailed in the test plan and confirmed prior to approving the merge request. One other user must approve pull requests; that user is responsible for validating the performed tests.
+Code shall go through integration checks before merging to master. The nature of these integration checks depend on which files exist in master at the time of the pull request and are may not be specifically listed. One other user must approve pull requests; that user is responsible for performing the integration check.
 
 #### 5.2.7 Requirements.txt
 
-The file contains all the required libraries for this program, one per line. Both the makefile and Docker read this file to create the development and running environment required. Developers shall add new libraries to it as needed throughout the project.
+The file contains all the required libraries for this program, one per line. Various systems, such as the Docker read this file to create the development and running environment required. Developers shall add new libraries to it as needed throughout the project.
 
 #### 5.2.8 Makefile
 
-This file shall download any required libraries listed in &#39;requirements.txt&#39; above.
+This file shall download any required libraries listed in 'requirements.txt' above, though it will not reference that file directly at the request of the customer. It will instead contain the exact same libraries present in requirements.txt, with a series of installation commands through pip.
 
 Example:
 ```
@@ -478,6 +480,7 @@ requirements: requirements.txt.out
 requirements.txt.out: requirements.txt
 pip install -r requirements.txt | tee requirements.txt.out
 ```
+
 ***
 
 ###### _[1](#sdfootnote1anc) Unproven, and beyond the scope of this project. Should someone prove this incorrect, this algorithm becomes effectively obsolete._
