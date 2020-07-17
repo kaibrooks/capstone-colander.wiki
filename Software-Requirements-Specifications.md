@@ -78,13 +78,11 @@ The Software Requirements Specification is organized as follows:
 #### System interfaces
 
 - The project shall include a Makefile which will check for and download missing libraries necessary to run this program.
-- The &quot;requirements.txt&quot; file contains the libraries the makefile searches for
+- The &quot;requirements.txt&quot; file contains the libraries the makefile searches for.
 - An example of code for this file listed in the appendix.
-- This system shall run on macOS 10.5.15
 
 #### User interfaces
-- The program’s user interfaces that list the files required by the user to operate either Assignment or scoring mode are listed in the current version 
-  of Requirements uploaded on the project Wiki.
+- The current version of the Requirements (available on the project wiki) describes the files required by the program to operate in either assignment or scoring mode.
   - An example of the students.csv file can be found in the appendix
 
 #### Software interfaces
@@ -150,45 +148,31 @@ The user shall run the included makefile to install the correct libraries and Py
 
 2.2 Product functions
 
-- The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
-- The user can also choose an existing CSV file that already contains capstone team assignments by using the appropriate -c flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
+- The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, when running in 'Assignment Mode using the -a flag, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
+- The user can also choose an existing CSV file that already contains capstone team assignments by using the -c flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
 
-- The user should be able to do the following functions:
+- The user is be able to do the following:
   - Run the makefile and install any external dependencies (such as pip)
   - Run the program using the command in &#39;Operation&#39;, supplying the necessary CSV&#39;s, with all their required data
-- The program should be able to perform the following functions:
-  - Assign capstone projects to a list of students
-  - Calculate a score for its assignment
-  - Calculate a score for students in previously assigned capstone project
-  - Assign students using a genetic algorithm
-  - Obey the max run time.
-  - Assign every student to capstone projects.
-  - Output the calculated score representing the quality of the solution.
+  - Adjust user-defined parameters through the settings csv file
+- The program should be able to perform the following functions in 'Assignment' mode:
+  - Assign every student to a capstone project using a genetic algorithm
+  - Calculate and output a score representing the quality of the solution for each capstone assignment
+  - Output the best assignment solution to the user selected output file (or a default filename if none selected)
+  - Obey the max run time
+- The program should be able to perform the following functions in 'Scoring' mode::
+  - Calculate and output a score representing the quality of the solution for each capstone assignment
 
 - Output csv:
-  - Output CSV file contains the information from the Student csv appended with the students&#39; project assignments, either in a new or existing **assignment** column. The results include the assignment of capstone projects to students.
+  - Output CSV file contains the information from the Student csv appended with the students&#39; project assignments, either in a new or existing column with a header labeled **assignment**. The results include the assignment of capstone projects to students.
   - An example of the output file is in the appendix.
-- Capstone team assignment and scoring
-  - The user supplies required CSV files and flags.
-  - The user adjusts user-defined parameters.
-  - The user chooses to adjust optional parameters.
-  - The software runs its algorithm.
-  - The software runs within its selected run-time.
-  - The software completes assigning students to groups.
-  - The software completes calculating scores for each team.
-  - The software calculates the overall score.
-  - The software compares overall score to other iterations.
-  - The software outputs its best iteration to the output file user chooses (or a default filename if none selected).
-  - The software completes its operation and notifies the user.
 
-- Scoring:
-  - The user supplies the required CSV file to be scored and selects the mode. The software then runs the CSV through an algorithm if mode 'Assignment' is selected before scoring or scores an existing CSV if mode 'Scoring' is selected.
 
 ### 2.3 User characteristics
 
 We wrote this program for, and intend its use to be by, faculty members at Portland State University in charge of creating capstone group assignments. However, anyone wanting to create group assignments that use the same required fields and constraints in this software can also use the program. We recommend a minimal amount of experience with running python scripts for the user but this knowledge is not specifically required.
 
-### 2.4 Constraints, Assumptions and Dependencies
+### 2.4 Constraints and Assumptions
 
 - Constraints
   - The program is open source and uses the GPL 3.0 license. The program is developed for individual use on personal workstations and intended for academic use. The developers have not tested the software in a commercial setting, or any other environment outside the scope of this project&#39;s intended use.
@@ -203,8 +187,7 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
       the Sponsor&#39;s own.
       - The program shall stop execution at the next available stopping point after it reaches the run-time cutoff. This might involve waiting for a 
         loop to finish before terminating, for example.
-- Dependencies
-  - Python 3.8
+
 
 ## 3. Specific requirements
 
