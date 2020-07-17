@@ -437,14 +437,6 @@ UPDATE newdata
 TO\_CSV newfile.csv
 ```
 
-Diagrams below show the process of the program
-
-[![flow chart](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart.png)
-_Top Level Diagram - CSV handler_
-
-[![flow chart2](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/specs/flowchart2.png)](https://raw.githubusercontent.com/kaibrooks/capstone-colander/gantt/docs/wiki/specs/flowchart2.png)
-_Top Level Diagram - System level_
-
 ### 5.2.4 Git Methodology
 
 We follow a master -> dev -> feature methodology.
