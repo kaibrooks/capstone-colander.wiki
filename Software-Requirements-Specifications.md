@@ -101,13 +101,13 @@ The Software Requirements Specification is organized as follows:
     - Invoke the program from the terminal by running the shell script, `capstone-colander`, using the arguments below. If the user omits the file name 
       flags below, the program will use the default names:
       - `-s` for the student file
-        - Default: **io/students.csv**
+        - Default: **students.csv**
       - `-p` for the project file
-        - Default: **io/projects.csv**
+        - Default: **projects.csv**
       - `-u` for the user settings file
-        - Default: **io/settings.csv**
+        - Default: **settings.csv**
       - `-o` for the output file name
-        - Default: **io/assignment.csv**
+        - Default: **assignment.csv**
       - `-a` for 'Assignment' mode, which assigns students from the students.csv file with the projects in the projects.csv file, using settings from the 
         settings.csv file. It outputs this score to assignment.csv
       - `-c` for 'Scoring' mode, which reads a pre-populated "assignment" field in the students csv file, and displays the score for the assignment 
