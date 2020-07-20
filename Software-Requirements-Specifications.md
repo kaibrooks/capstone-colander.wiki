@@ -466,13 +466,6 @@ The file contains all the required libraries for this program, one per line. Var
 
 This file shall download any required libraries listed in 'requirements.txt' above, though it will not reference that file directly at the request of the customer. It will instead contain the exact same libraries present in requirements.txt, with a series of installation commands through pip.
 
-Example:
-```
-requirements: requirements.txt.out
-requirements.txt.out: requirements.txt
-pip install -r requirements.txt | tee requirements.txt.out
-```
-
 ***
 
 ###### _[1](#sdfootnote1anc) Unproven, and beyond the scope of this project. Should someone prove this incorrect, this algorithm becomes effectively obsolete._
