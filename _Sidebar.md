@@ -18,6 +18,7 @@
 ## Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
 * [Simulated Annealing Overview](https://github.com/kaibrooks/capstone-colander/wiki/Simulated-Annealing-%E2%80%93-Overview)
+* [Coding References](https://github.com/kaibrooks/capstone-colander/wiki/Technical-References)
 
 ## Project Members
 * [Bliss Brass](https://github.com/Cosmic7373)
