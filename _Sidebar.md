@@ -9,6 +9,7 @@
 * [6 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/Weekly-Meeting-7-6)
 * [9 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/9-July-2020)
 * [13 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/13-July-2020)
+* [23 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/23-July-2020)
 
 ## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
