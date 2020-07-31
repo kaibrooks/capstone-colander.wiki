@@ -150,6 +150,7 @@ The user shall run the included makefile to install the correct libraries and Py
 
 - The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, when running in 'Assignment Mode using the `-a` flag, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
 - The user can also choose an existing CSV file that already contains capstone team assignments by using the `-c` flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
+- If the user provides a projects csv file with missing data in any of the minTeamSize or maxTeamSize fields for any of the projects, that field will be auto-populated using the value in the min or max teamSize field found in the settings csv.
 
 - The user is able to do the following:
   - Run the makefile and install any external dependencies (such as pip)
