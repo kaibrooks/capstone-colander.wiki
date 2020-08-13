@@ -14,7 +14,8 @@
 ## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Project Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
-* [Software Requirements Specificaitons](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requirements-Specifications)
+* [Software Requirements Specifications](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requirements-Specifications)
+* [Internal Specification](https://github.com/kaibrooks/capstone-colander/wiki/Internal-Specification)
 
 ## Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
