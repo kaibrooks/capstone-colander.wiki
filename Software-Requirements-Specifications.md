@@ -149,7 +149,7 @@ The user shall run the included makefile to install the correct libraries and Py
   - Assign every student to a capstone project using a genetic algorithm
   - Calculate and output a score representing the quality of the solution
   - Output the best assignment solution to the user selected output file (or a default filename if none selected)
-  - Obey the max run time
+  - Obey the max effort value
 - The program is able to perform the following functions in 'Scoring' mode:
   - Calculate and output a score representing the quality of the solution 
 
@@ -172,10 +172,10 @@ We wrote this program for, and intend its use to be by, faculty members at Portl
     - The number of projects the user provides is fewer than 2^64.
       - The developers intend this program to assign fewer than 300 students to fewer than 120 projects, though it has the capacity to handle up to the 
         aforementioned limits. Assignments outside of this range may not perform optimally.
-    - The user can set any desired run-time, though we calibrate the software&#39;s internal algorithm to try converging on a result within one hour, 
+    - The user can set any desired effort value, though we calibrate the software&#39;s internal algorithm to try converging on a result within one hour, 
       so performance outside this limit is outside the scope of testing. This timing is hardware-dependent, but we will time it on similar hardware to 
       the Sponsor&#39;s own.
-      - The program shall stop execution at the next available stopping point after it reaches the run-time cutoff. This might involve waiting for a 
+      - The program shall stop execution at the next available stopping point after it reaches the run time determined by the effort value. This might involve waiting for a 
         loop to finish before terminating, for example.
 
 
