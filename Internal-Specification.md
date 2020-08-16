@@ -163,9 +163,9 @@ During the breeding process, the algorithm selects some number of Parents, and t
 #### Chromosome
 A single solution to a problem, represented as a data array. 
 
-Chromsomes can exist as arrays of binary, integers, floating point numbers, or other data types. This project uses integer chromosomes (i.e., arrays containing integers).
+Chromosomes can exist as arrays of binary, integers, floating-point numbers, or other data types. This project uses integer chromosomes (i.e., arrays containing integers).
 
-Chromosomes 'create' a solution by the developers implementing some sort of scheme to make sense of the data they contain. In this project, we 'encode' data such that each gene in the chromosome represents a single students group assignment. Other developers may use different 'encoding' methods for the same problem.
+Chromosomes 'create' a solution by the developers implementing some scheme to make sense of the data they contain. In this project, we 'encode' data such that each gene in the chromosome represents a single student's group assignment. Other developers may use different 'encoding' methods for the same problem.
 
 Generally, we look for methods that use the smallest chromosome length.
 
@@ -179,80 +179,79 @@ The score a chromosome receives, with higher fitness representing a 'higher qual
 
 The developers create a method of scoring the chromosome by reading and interpreting its data. 
 
-Chromosomes with higher fitness scores have a greater probability of being selecting as parents, which results in the overall solution getting better over time.
+Chromosomes with higher fitness scores have a greater probability of being selected as parents, which results in a better overall solution over time.
 
 #### Gene
 An individual data point in a chromosome.
 
 #### Generation
-The creation of chromosomes and eval them, for each member in the population.
+The creation of chromosomes and evaluating them for each member of the population.
 
 In each generation, new members enter the population through breeding. All members attempt to solve the problem and receive fitness evaluations.
 
-
 #### Elite
-A high-fitness member of which the algorithm advances to the next generation untouched. Sometimes called "Elite Selection"
+A high-fitness member of which the algorithm advances to the next generation untouched. Sometimes called "Elite Selection."
 
 When using Elite Selection, the algorithm takes a number of the highest-fitness members in each generation and advances them to the next generation as-is, skipping the breeding and mutation process for these members.
 
-This method has the advantage of increasing the overall fitness per generation, and generally increasing the rate of improvement. However, too many elites may cause the population to have less diversity, resulting in less exploration of the total solution space. It can also cause the algorithm to get stuck at local maxima, and creates over-reliance on mutations to overcome plateaus.
+This method has the advantage of increasing the overall fitness per generation and generally raising the rate of improvement. However, too many elites may cause the population to have less diversity, resulting in less exploration of the total solution space. It can also cause the algorithm to get stuck at local maxima and creates over-reliance on mutations to overcome plateaus.
 
 #### Member
-A chromosome.
+A single chromosome.
 
 Member is sometimes used to represent an individual in a population, as it aids in understanding when compared to evolution through natural selection.
 
 #### Mutation
 A randomized change in a chromosome.
 
-Mutations typically change a single gene by randomizing it. Mutation rate determines the probability of a mutation occuring.
+Mutations typically change a single gene by randomizing it. The mutation rate determines the probability of a mutation occurring.
 
 Other mutation types exist, such as randomizing every gene in the chromosome, shuffling (rearranging) the chromosome, or swapping the places of two genes in a chromosome. Mutation type is generally a problem-specific consideration.
 
 Most mutations result in a lower-fitness solution, so a large mutation rate lowers the overall fitness in a population.
 
-However, some mutation rate benefits the algorithm as it offers diversity to the solution space, and allows the algorithm to explore solutions that do not otherwise exist in the population, which may result in improvement. Mutations are also the principal way algorithms overcome long Plateaus.
+However, having some mutation rate benefits the algorithm. It offers diversity to the solution space and allows the algorithm to explore solutions that do not otherwise exist in the population, which may result in improvement. Mutations are also the principal way algorithms overcome long Plateaus.
 
 #### Parent
 A Chromosome Selected for Breeding.
 
 In each generation, the members the algorithm selected through the Selection process become Parents.
 
-Parents generally 'pair up' and create a new Chromosome through the Breeding process. Parents may breed multiple times, creating multiple different chromosomes, depending on the parent ratio the algorithm uses.
+Parents generally 'pair up' and create a new Chromosome through the Breeding process. Parents may breed multiple times, creating numerous different chromosomes, depending on the parent ratio the algorithm uses.
 
-The chromosomes of the 'offspring' have similar data configurations as their Parents, thus, the solutions of a population tend to converge over time.
+The chromosomes of the 'offspring' have similar data configurations as their Parents; thus, the solutions of a population tend to converge over time.
 
 #### Plateau
-A point where the algorithm does not make significant improvements over a large time. Named so because plotting the solution looks like a plateau of little to no improvement over a long period of time.
+A point where the algorithm does not make significant improvements over a substantial time. Named so because plotting the solution looks like a plateau of little to no increase over a long period.
 
-Generally, plateaus indicate the algorithm is either stuck at a local maxima, or has found the best possible solution in the space (the global maximum). The primary method the algorithm uses to overcome plateaus is Mutation.
+Generally, plateaus indicate the algorithm is either stuck at local maxima, or has found the best possible solution in the space (the global maximum). The primary method the algorithm uses to overcome plateaus is Mutation.
 
-Plateaus occur when no combinations of chromosomes in an entire population improve upon the current overall fitness (or, the chance of the necessary chromosome occuring is extremely improbable).
+Plateaus occur when no combinations of chromosomes in an entire population improve upon the current overall fitness (or, the chance of the necessary chromosome occurring is exceptionally improbable).
 
-Given enough time, all genetic algorithms will plateau, generally at the global maxima. However, there is no consistent way to determine if a plateau occurs at a local or global maxima.
+Given enough time, all genetic algorithms will plateau, generally at the global maxima. However, there is no consistent way to determine if a plateau occurs at local or global maxima.
 
 #### Population
 A collection of chromosomes.
 
-Developers set a population size and the algorithm does not deviate from this size between generations. Parents always create new members up to the population size. 
+Developers set a population size, and the algorithm does not deviate from this size between generations. Parents always create new members up to the population size. 
 
-Larger populations represent more attempts at and can create more diversity in the chromosomes, but take longer to run.
+Larger populations represent more attempts at a solution and can create more diversity in the chromosomes, but take longer to run.
 
 #### Selection
 The process by which the algorithm determines which chromosomes becomes Parents during Breeding.
 
-The selection process evaluates the fitnesses of each member of a population, and selects some portion of them to become parents. This process generally uses a 'roulette wheel selection', which results in chromosomes with higher fitness scores having a greater probability of the algorithm selecting them. 
+The selection process evaluates each member of a population's fitness and selects some portion of them to become parents. This process generally uses a 'roulette wheel selection,' which results in chromosomes with higher fitness scores having a greater probability of the algorithm selecting them. 
 
-Roulette Wheel Selection is named so because it has the same probability as creating a pie chart with each member having an area on the edge equal to its fitness, then 'spinning the wheel' and selecting a member at a random point.
+Roulette Wheel Selection is named so because it has the same probability as creating a pie chart with each member having an edge length equal to its fitness, then 'spinning the wheel' and selecting a member at a random point.
 
-Roulette Wheel Selection has the advantage of generally taking the best members, but often selecting a handful of 'less-fit' members, which may increase the solution when they breed.
+Roulette Wheel Selection has the advantage of generally taking the best members, but also randomly selecting a handful of 'less-fit' members that may increase the solution's score when they breed.
 
-Other selection methods exist, such as Tournament Selection (group members at random and select the ones with the highest fitness from each group), 
+Other semi-random selection methods exist, such as Tournament Selection (group members at random and select the ones with the highest fitness from each group).
 
 #### Solution
 A chromosome. 
 
-Developers generally use the term 'solution' when referring the outcome of a chromosome and 'chromosome' when referring to the data structure by itself.
+Developers generally use the term 'solution' when referring to the outcome of a chromosome and 'chromosome' when referring to the data structure by itself.
 
 
 ## 1.3. Specific Implementation
