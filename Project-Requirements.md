@@ -80,7 +80,7 @@ _Shall:_
 
 - **Accept a required Student (students.csv) file.**
 
-   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. The user shall not duplicate names of the labels present in this document, as the program reserves those names. This file contains column headers labeled **“studentID”** for a unique student number, **“studentGPA”** for a student’s GPA, and **“studentChoice1”** for indicating a student’s first choice of project. We describe these labels in detail below.
+   The first line of each CSV file is a header line which the program uses for interpreting the remaining lines of the file. The header line identifies the fields and order of the fields in the subsequent lines. The program permits any field name not exceeding 256 characters. Unrecognized fields are simply ignored, or in the case of the student CSV file, copied unchanged to the output. The user shall not duplicate names of the labels present in this document, as the program reserves those names. This file contains column headers labeled **“studentID”** for a unique student number, **“studentGPA”** for a student’s GPA, **“studentChoice1”** for indicating a student’s first choice of project, and **"studentAvoid"** for one studentID that this student prefers not to group with. We describe these labels in detail below.
 
 | Field Name            | Description                        | Variable Type | Accepted Values |
 |-----------------|------------------------------------|---------------|------------------------|
@@ -89,7 +89,7 @@ _Shall:_
 | studentESL      | Student is a non-native speaker. Empty field sets value to 0   | Boolean    | 0 , 1        |
 | studentChoiceN* | Student's choice of projects                     | Integer       | 1 - 2^64                  |
 | studentPriority | Flag to indicate the student gets their first project choice. Empty field sets value to 0      | Boolean       | 0 , 1                |
-| studentAvoidN*    | Other studentID this one cannot group with      | Integer       | 0 - 2^64 |
+| studentAvoid    | Other studentID this one cannot group with      | Integer       | 0 - 2^64 |
 
 \* The software accepts multiple columns of these types, labeled 1-N
 
@@ -102,9 +102,9 @@ _Shall:_
   - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
      - To prioritize this student, the user shall list a '1' in this column.
      - A '0' or empty field denotes this student does not receive preferential placement
-  - Any disallowed group members for that student. Disallowed student represented by their studentID. Multiple student entries permitted. Header label: **studentAvoid1**, **studentAvoid2**, … **studentAvoidN**
+  - Any disallowed group members for that student. Disallowed student represented by their studentID. One student entry permitted. Header label: **studentAvoid**
      - The user shall list that other student's studentID number here.
-     - This field is optional and the user can leave it empty.
+     - This column header is required but the field is not required for any student.
 
 - **Accept a required Project (projects.csv) file.**
 
@@ -147,7 +147,7 @@ _Shall:_
 | ESL Student Constraint          | Ensure a group has no more than _maxESLStudents_ are on a team together                                                  | weightMaxESLStudents            |
 | Student's Project Choice Constraint        | Ensure a student gets a higher preferred project choice, listed in _studentChoiceN_                                      | weightStudentChoice1       |
 | Student First Choice Constraint | Optional constraint - Ensure a student with the _studentPriority_ flag gets the Project listed in their **'studentChoice1'** | weightStudentPriority   |
-| Student Disallowance Constraint | Optional constraint - Ensure a student does not work with a disallowed student, listed in _studentAvoidN_                | weightAvoid             |
+| Student Disallowance Constraint | Optional constraint - Ensure a student does not work with a disallowed student, listed in _studentAvoid_                | weightAvoid             |
 
 
 - Accept data from the user other than that mentioned above in the above .csv files, though the program shall only consider the above data when producing a solution. This additional data shall not have a header name that matches any name already in use by the program.
