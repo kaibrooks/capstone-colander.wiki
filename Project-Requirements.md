@@ -86,22 +86,22 @@ _Shall:_
 |-----------------|------------------------------------|---------------|------------------------|
 | studentID       | A unique number representing an individual student                    | Integer       | 0 - 2^64 |
 | studentGPA      | Grade point average of the student | Float          | 0.00 - 4.00            |
-| studentESL      | Student is a non-native speaker. Empty field sets value to 0   | Boolean    | 0 , 1        |
+| studentESL      | Student is a non-native speaker. Empty field sets value to 0   | Boolean    | True, False, blank        |
 | studentChoiceN* | Student's choice of projects                     | Integer       | 1 - 2^64                  |
-| studentPriority | Flag to indicate the student gets their first project choice. Empty field sets value to 0      | Boolean       | 0 , 1                |
+| studentPriority | Flag to indicate the student gets their first project choice. Empty field sets value to 0      | Boolean       | True, False, blank                |
 | studentAvoid    | Other studentID this one cannot group with      | Integer       | 0 - 2^64 |
 
 \* The software accepts multiple columns of these types, labeled 1-N
 
 - Description:
   - An English as a second language (ESL) speaker flag. Header label: **studentESL**
-     - To note a student as an ESL student, the user shall list a '1' in this column.
-     - A '0' or empty field denotes the student is not an ESL student.
+     - To note a student as an ESL student, the user shall list a 'True' in this column.
+     - A 'False' or empty field denotes the student is not an ESL student.
   - Their project preferences, 1 through n. Header: **studentChoice1**, **studentChoice2**, … **studentChoiceN**
      - studentChoice1  is a required column, more are optional.
   - A flag prioritizing this student&#39;s first project choice. Header label: **studentPriority**
-     - To prioritize this student, the user shall list a '1' in this column.
-     - A '0' or empty field denotes this student does not receive preferential placement
+     - To prioritize this student, the user shall list a 'True' in this column.
+     - A 'False' or empty field denotes this student does not receive preferential placement
   - Any disallowed group members for that student. Disallowed student represented by their studentID. One student entry permitted. Header label: **studentAvoid**
      - The user shall list that other student's studentID number here.
      - This column header is required but the field is not required for any student.
