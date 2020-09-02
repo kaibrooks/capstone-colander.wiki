@@ -101,6 +101,8 @@ The Software Requirements Specification is organized as follows:
         settings.csv file. It outputs this score to assignment.csv
       - `-c` for 'Scoring' mode, which reads a pre-populated "assignment" field in the students csv file, and displays the score for the assignment 
         through the terminal.
+      - `-b` for the optional flag to enable 'score breakdown' output, which displays the breakdown of scores calculated by each constraint in the 
+        scoring module
       - If the user does not specify which mode to run the program in (neither `-a` nor `-c` used), the program will run in 'Assignment' mode.
       - If the user specifies both modes when running the program (both `-a` and `-c` used), the program will run in 'Assignment' mode.
       
@@ -118,6 +120,10 @@ The Software Requirements Specification is organized as follows:
 ```
 ./capstone-colander -c -s students.csv -p projects.csv -u settings.csv
 ```
+'Scoring' mode command with score breakdown enabled:
+```
+./capstone-colander -c -b -s students.csv -p projects.csv -u settings.csv
+```
 'Default' run command (as described in [&#167;2.1](#'operations')):
 ```
 ./capstone-colander
@@ -126,7 +132,8 @@ The Software Requirements Specification is organized as follows:
   - Program output
       - The output file will contain all the fields found in the input student.csv file, with the addition of a new column that shows the projectID of 
         the project the student has been assigned to.
-      - The program will print to the terminal the score for a selected CSV file.
+      - The program will print to the terminal the score for a selected CSV file and also print score breakdown if the user enables the optional 'score 
+        breakdown' flag.
       - If no solution is found, the program&#39;s terminal will display an error to the user.
       - If required data in one of the provided CSV files is invalid or missing, the program will terminate, and the terminal will display the error.
       - The programs terminal will display warnings about missing data fields.
@@ -140,6 +147,7 @@ The user shall run the included makefile to install the correct libraries and Py
 - The user should be able to run the program by running the main script of the program and including the three CSV file names with their flags (see &#39;Operations&#39;). Once selected, when running in 'Assignment Mode using the `-a` flag, the program will run its algorithm and outputs the best solution of capstone team assignments based on the scores. The program then saves the results of the program to a user-named CSV and notifies the user of the end of operation.
 - The user can also choose an existing CSV file that already contains capstone team assignments by using the `-c` flag. The program will then only score teams based on weights found in the setting csv file and will not create any new assignments.
 - If the user provides a projects csv file with missing data in any of the minTeamSize or maxTeamSize fields for any of the projects, that field will be auto-populated using the value in the min or max teamSize field found in the settings csv.
+- The user may also enable ‘score breakdown’ by using the optional `-b` flag. The program will display scores related to the constraints which are individually calculated in the scoring module. When enabled, either in ‘Assignment’ or ‘Scoring’ mode, the individual score will be displayed followed by the total score.
 
 - The user is able to do the following:
   - Run the makefile and install any external dependencies (such as pip)
@@ -148,10 +156,12 @@ The user shall run the included makefile to install the correct libraries and Py
 - The program is able to perform the following functions in 'Assignment' mode:
   - Assign every student to a capstone project using a genetic algorithm
   - Calculate and output a score representing the quality of the solution
+  - Output score breakdown if the optional flag is enabled
   - Output the best assignment solution to the user selected output file (or a default filename if none selected)
   - Obey the max effort value
 - The program is able to perform the following functions in 'Scoring' mode:
-  - Calculate and output a score representing the quality of the solution 
+  - Calculate and output a score representing the quality of the solution
+  - Output score breakdown if the optional flag is enabled 
 
 - Output csv:
   - Output CSV file contains the information from the Student csv appended with the students&#39; project assignments, either in a new or existing column with a header labeled **assignment**. The results include the assignment of capstone projects to students.
