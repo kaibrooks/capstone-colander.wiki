@@ -105,7 +105,17 @@ The Software Requirements Specification is organized as follows:
         scoring module
       - If the user does not specify which mode to run the program in (neither `-a` nor `-c` used), the program will run in 'Assignment' mode.
       - If the user specifies both modes when running the program (both `-a` and `-c` used), the program will run in 'Assignment' mode.
-      
+      - `-mutation` to specify the mutation probability value used by the genetic algorithm. Must be in a range of 0.0 - 1.0
+        - Default: **0.02**
+      - `-population` to specify the population size used by the genetic algorithm. Must be an integer greater than 0
+        - Default: **100**
+      - `-elite` to specify the elite ratio value used by the genetic algorithm. Must be in a range of 0.0 - 1.0
+        - Default: **0.01**
+      - `-crossover` to specify the crossover probability value used by the genetic algorithm. Must be in a range of 0.0 - 1.0
+        - Default: **0.5**
+      - `-parents` to specify the parents portion value used by the genetic algorithm. Must be in a range of 0.0 - 1.0
+        - Default: **0.02**
+            
   - Example:
     - Student file is named _students.csv_,
     - Project file is named _projects.csv_
