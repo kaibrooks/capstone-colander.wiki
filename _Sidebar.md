@@ -1,21 +1,8 @@
-## Meeting Minutes
-* [22 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Weekly-Meeting-6-22)
-* [25 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/Team-Meeting-6-25)
-* [28 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/28-June-2020)
-* [29 June 2020](https://github.com/kaibrooks/capstone-colander/wiki/29-June-2020)
-* [1 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/7-July-2020)
-* [2 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/2-July-2020)
-* [3 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/3-July-2020)
-* [6 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/Weekly-Meeting-7-6)
-* [9 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/9-July-2020)
-* [13 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/13-July-2020)
-* [23 July 2020](https://github.com/kaibrooks/capstone-colander/wiki/23-July-2020)
-* [24 August 2020](https://github.com/kaibrooks/capstone-colander/wiki/24-August-2020)
-
 ## Project Documents
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Project Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
 * [Software Requirements Specifications](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requirements-Specifications)
+* [Test Plan](https://github.com/kaibrooks/capstone-colander/wiki/Test-Plan)
 * [Internal Specification](https://github.com/kaibrooks/capstone-colander/wiki/Internal-Specification)
 
 ## Technical Information
