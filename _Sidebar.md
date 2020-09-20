@@ -6,6 +6,7 @@
 * [Internal Specification](https://github.com/kaibrooks/capstone-colander/wiki/Internal-Specification)
 
 ## Technical Information
+* [Algorithm Testing](https://docs.google.com/spreadsheets/d/1ED3vAR3Aq5qYalzFl9qwrCLDWVFHBiNg1UvBagswyV8/edit?usp=sharing)
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
 * [Simulated Annealing Overview](https://github.com/kaibrooks/capstone-colander/wiki/Simulated-Annealing-%E2%80%93-Overview)
 * [Coding References](https://github.com/kaibrooks/capstone-colander/wiki/Technical-References)
