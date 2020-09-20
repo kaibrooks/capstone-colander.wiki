@@ -2,7 +2,7 @@
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Project Requirements](https://github.com/kaibrooks/capstone-colander/wiki/Project-Requirements)
 * [Software Requirements Specifications](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requirements-Specifications)
-* [Test Plan](https://github.com/kaibrooks/capstone-colander/wiki/Test-Plan)
+* [Test Plan](https://docs.google.com/document/d/18upEJdCKKB961LnaBk_i7X2XuzVUcyKqU4Hmj-Kbznw/edit?usp=sharing)
 * [Internal Specification](https://github.com/kaibrooks/capstone-colander/wiki/Internal-Specification)
 
 ## Technical Information
