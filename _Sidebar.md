@@ -3,13 +3,16 @@
 * [Software Requirements Specifications](https://github.com/kaibrooks/capstone-colander/wiki/Software-Requirements-Specifications)
 * [Test Plan](https://docs.google.com/document/d/18upEJdCKKB961LnaBk_i7X2XuzVUcyKqU4Hmj-Kbznw/edit?usp=sharing)
 * [Internal Specification](https://github.com/kaibrooks/capstone-colander/wiki/Internal-Specification)
-* [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 
 ## Technical Information
 * [Algorithm Testing Data](https://docs.google.com/spreadsheets/d/1ED3vAR3Aq5qYalzFl9qwrCLDWVFHBiNg1UvBagswyV8/edit?usp=sharing)
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
 * [Simulated Annealing Overview](https://github.com/kaibrooks/capstone-colander/wiki/Simulated-Annealing-%E2%80%93-Overview)
 * [Coding References](https://github.com/kaibrooks/capstone-colander/wiki/Technical-References)
+
+## Miscellaneous
+* [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
+* [Meeting Minutes](https://drive.google.com/drive/folders/1v0qm4utsPqQoC0AbslkCEc9SxrMr38aS?usp=sharing)
 
 ## Project Members
 * [Bliss Brass](https://github.com/Cosmic7373)
