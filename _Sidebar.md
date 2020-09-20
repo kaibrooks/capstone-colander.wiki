@@ -7,7 +7,7 @@
 ## Technical Information
 * [Definitions](https://github.com/kaibrooks/capstone-colander/wiki/Definitions)
 * [Algorithm Testing Data](https://docs.google.com/spreadsheets/d/1ED3vAR3Aq5qYalzFl9qwrCLDWVFHBiNg1UvBagswyV8/edit?usp=sharing)
-* [Scoring functions test case Results](https://github.com/kaibrooks/capstone-colander/blob/score/test/test_sco.py)
+* [Scoring Functions Test Case Results](https://github.com/kaibrooks/capstone-colander/blob/score/test/test_sco.py)
 * [Students CSV Handler Test Case Results](https://github.com/kaibrooks/capstone-colander/blob/score/test/test_csv_student.py)
 * [Projects CSV Handler Test Case Results](https://github.com/kaibrooks/capstone-colander/blob/score/test/test_csv_project.py)
 * [Settings CSV Handler Test Case Results](https://github.com/kaibrooks/capstone-colander/blob/score/test/test_csv_settings.py)
