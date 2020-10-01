@@ -1,0 +1,1 @@
+![](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/alternate%20assignment%20algorithm/Capstone%20Assignment%20Algorithm.pdf)
