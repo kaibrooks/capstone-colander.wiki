@@ -17,6 +17,7 @@
 ## Miscellaneous
 * [Gantt chart](https://github.com/kaibrooks/capstone-colander/wiki/GANTT-Chart)
 * [Meeting Minutes](https://drive.google.com/drive/folders/1v0qm4utsPqQoC0AbslkCEc9SxrMr38aS?usp=sharing)
+* [Alternative Algorithm](https://github.com/kaibrooks/capstone-colander/blob/gantt/docs/wiki/alternate%20assignment%20algorithm/Capstone%20Assignment%20Algorithm.pdf)
 
 ## Project Members
 * [Bliss Brass](https://github.com/Cosmic7373)
